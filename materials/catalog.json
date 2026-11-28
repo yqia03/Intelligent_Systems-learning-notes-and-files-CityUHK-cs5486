@@ -445,9 +445,9 @@
     {
       "path": "materials/study-notes/CS5486-Week01-学习教材.html",
       "source_relative_path": "textbook/chapters/week01.html",
-      "bytes": 1159635,
-      "sha256": "065defe73a0577fe956a7334c7ea002379860f1fca23f0c607e2885282514272",
-      "source_sha256": "eae2fb70109202c4b1ae39af91d4c3340b1fa527b4030ab8db8504c918d62bbe",
+      "bytes": 1159244,
+      "sha256": "ae6b7fe34398191944dea6febdc50605340558db6274f6efdb08ceaa37b5b3c2",
+      "source_sha256": "cbfe803c7aab88c76f0b6451b49c22f2d2f0271615f56eedef0f0ae3a2c7d0ae",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -455,9 +455,9 @@
     {
       "path": "materials/study-notes/CS5486-Week02-学习教材.html",
       "source_relative_path": "textbook/chapters/week02.html",
-      "bytes": 1174060,
-      "sha256": "b314fcf7fda88cdc90c4640747552c2876552e0b7770e2f963fdf2e1f916cfea",
-      "source_sha256": "4fb68a4ce666abb7149b38167271ad1bef2ac32b414eed4b207666475fbe19dc",
+      "bytes": 1173669,
+      "sha256": "a2ea6c4e491c23b82115e2fb48183227b9307a2fbb8e7360129a846b9548c79c",
+      "source_sha256": "a134809dce77eb6153d802ac8a0e6851fc02433ff1958e5ecf8e25b9002cc5ab",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -465,9 +465,9 @@
     {
       "path": "materials/study-notes/CS5486-Week03-学习教材.html",
       "source_relative_path": "textbook/chapters/week03.html",
-      "bytes": 1248945,
-      "sha256": "01ac7b5af517332c7d92b365d1b0d5d2d995365f47c3d949826a9f2dbfc61ac2",
-      "source_sha256": "e944acf7a75642bd845122fda846bc3c06f15b1cd5e37531eb79257b0c2b25ac",
+      "bytes": 1248561,
+      "sha256": "672f52e52a033a61226db03faa4a3ab69bff4cdaa2d38fe2fbb31a8c2ed78486",
+      "source_sha256": "07e6d726f048bd6f962df96d55f6eb9015420049b7004822673f0984928b68f2",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -475,9 +475,9 @@
     {
       "path": "materials/study-notes/CS5486-Week04-学习教材.html",
       "source_relative_path": "textbook/chapters/week04.html",
-      "bytes": 1253367,
-      "sha256": "0a6e31d7de1a754ed043de32b88da6a5844023a81e2e9078fb6e13336f883325",
-      "source_sha256": "55cfb905d35cb2d9117b40fdd532a5081342f91262088be4568f434785b00340",
+      "bytes": 1252976,
+      "sha256": "0cc19d38ce3c346a7fff3bdffed6159d3cd0b37016fa6058f9d6c8cb6ca99b75",
+      "source_sha256": "962bce78ccc3cfec3435791ee62287b1a90a3e1c46d864d7c0346767d5755493",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -485,9 +485,9 @@
     {
       "path": "materials/study-notes/CS5486-Week05-学习教材.html",
       "source_relative_path": "textbook/chapters/week05.html",
-      "bytes": 1247655,
-      "sha256": "bea2fe90316f6b48b723b7d90a6662536f2362a6074c25196497a7d8312c86a0",
-      "source_sha256": "bad2baf5d14023c5360fef8528078e3e176032ef2c3653a8b35642ff4aba380f",
+      "bytes": 1247238,
+      "sha256": "7e79bbcfdb7480effd1dc477425eb888e2052c03e9ae9f72c5bd6452f6c22e53",
+      "source_sha256": "20e6d2ee36832e8f2c584662895ae14d2ca172e70125010260d428f80bf07447",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -495,9 +495,9 @@
     {
       "path": "materials/study-notes/CS5486-Week06-学习教材.html",
       "source_relative_path": "textbook/chapters/week06.html",
-      "bytes": 1173373,
-      "sha256": "f8b7ba67ff09a1277bb1f4002d331183994d3593d9ad21db420b5ee9fac05a16",
-      "source_sha256": "5d279d024a2a87dbdb3a51af5da491259c53dd846903377180e8a883c4bb0483",
+      "bytes": 1172804,
+      "sha256": "156f3ddcd3e7c80a68f93ff1d7fdd227bcf5f10a09a45871ebf867dae75c8132",
+      "source_sha256": "a6560285d013557a6a309a2edfaea38613065aee2e246d915d3d0c89997b84a3",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -505,9 +505,9 @@
     {
       "path": "materials/study-notes/CS5486-Week07-学习教材.html",
       "source_relative_path": "textbook/chapters/week07.html",
-      "bytes": 1218803,
-      "sha256": "e31ec73f4b13ecf69aa329f74b887879136e5e66f1191d74ddd7606af2f567d1",
-      "source_sha256": "4dfddd9797bc10ba468e12b636ff00a25a3131c1aff9b3c7d8e7637390acd2bd",
+      "bytes": 1218412,
+      "sha256": "3e5d61f2d71bb35cf9824d1b77c73b6044501b86d179df09b9fe3e6cb2475582",
+      "source_sha256": "ea19581a897255c093ad0cf7c12dc2367fcdcf715eae5bd56b807dd432229c86",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -515,9 +515,9 @@
     {
       "path": "materials/study-notes/CS5486-Week08-学习教材.html",
       "source_relative_path": "textbook/chapters/week08.html",
-      "bytes": 1234656,
-      "sha256": "152f3c8988a87583d8d49085ec4a83db7cebc2b046b0c3afb6b9b3ba7ca5ccce",
-      "source_sha256": "2a743aca3ad5505ba27ed4f6179eb3d3d1f51a77e6678e9647438898d4d7a437",
+      "bytes": 1234260,
+      "sha256": "2642c5eebfb9847e77014abe64dddd6d4691ac30a0b902434774864d0e2ec97a",
+      "source_sha256": "6be79a20516cfb9c306b892a6040d6dbc9efe65c1c864e3a17d8cd45b9e829e3",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -525,9 +525,9 @@
     {
       "path": "materials/study-notes/CS5486-Week09-学习教材.html",
       "source_relative_path": "textbook/chapters/week09.html",
-      "bytes": 1199014,
-      "sha256": "5e13e0ea416b522d66e794be8c7fb49285828940ae6321ff621619e9b18ad3b8",
-      "source_sha256": "e5eb02bfc477e2744e7919e83e0d08de5fcb1c9bfa5c2d5e8f55ec720df073a0",
+      "bytes": 1198623,
+      "sha256": "7c30a018bd074dce003d782c8b3bdc4f94286e70b21aa783c82bb53bae9bf8cd",
+      "source_sha256": "97f1ea5fa4bde19a23db867eb6c8d29376f21914ece44bef9101c3eba842f595",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -535,9 +535,9 @@
     {
       "path": "materials/study-notes/CS5486-Week10-学习教材.html",
       "source_relative_path": "textbook/chapters/week10.html",
-      "bytes": 1272267,
-      "sha256": "2ab74941c764eb12339daab4f9f43152e2b4b8ff159dd3a55a16f1070fbda4a2",
-      "source_sha256": "de39187e6663e9e74bc8d2e72565fd62be1eaa3b56953223db0aa2079be939f3",
+      "bytes": 1271876,
+      "sha256": "51c042725d1604cffb68610030c6bcd37b37e1b107976b5c90d7651ba71ed6b8",
+      "source_sha256": "1398f62dd7f9aa6691f977bfd39a9227fe751fb1d3530177b46f3ac601a830b0",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -545,9 +545,9 @@
     {
       "path": "materials/study-notes/CS5486-Week11-学习教材.html",
       "source_relative_path": "textbook/chapters/week11.html",
-      "bytes": 1129553,
-      "sha256": "ad21ebf6b384928de2ac4019e43a5e6c28fca7cf3617d32bef00420f01ec3ee9",
-      "source_sha256": "007d32f5d0f8b27edf3ea41f52f4ff08ec103c2f02c97f9b31b15bfc5b84309d",
+      "bytes": 1128973,
+      "sha256": "561d12c619f33a5d827b904dd640fa5b3104fe4c4177ca6eaf3b850e2242d84f",
+      "source_sha256": "55fadac4c047d2dce48eafed7c63020691c189d2e60a48feb9a64c377d5236aa",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -555,9 +555,9 @@
     {
       "path": "materials/study-notes/CS5486-Week12-学习教材.html",
       "source_relative_path": "textbook/chapters/week12.html",
-      "bytes": 1183660,
-      "sha256": "567838d54cda33e7643e23dc833292ce7817ec8e14815d9bc47eb93989954ad8",
-      "source_sha256": "024ff16efa0e9bea34c994c7a7f6eed177452e0349509c703746337a0b95de63",
+      "bytes": 1183269,
+      "sha256": "7703c395d5bd3f67689510f2b42cee0411110d70d13bf2d188594efab738561b",
+      "source_sha256": "436643a052ac327a3942c1b29b753c4f714aaf57b78302a400524717ee98f631",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
