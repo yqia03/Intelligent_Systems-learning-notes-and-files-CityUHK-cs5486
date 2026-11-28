@@ -1,3 +1,4 @@
+import { cleanReferences } from './references.mjs';
 import assert from 'node:assert/strict';
 import { root, read, json, write, sha, sourceReferenceId, all, attr, text, article, fingerprint, args, parse, fs, path } from './lib.mjs';
 import { prepareIndex, search } from '../web/search-core.js';
@@ -44,9 +45,17 @@ for (const w of source.weeks) {
   for (const [key, count] of Object.entries(w.baseline.counts)) totals[key] = (totals[key] || 0) + count;
   await check(`Week ${w.id} fidelity`, async () => {
     const imported = await read(`source/weeks/${w.id}.html`);
-    assert.equal(sha(imported), w.importedSha256, 'imported source was manually modified; re-import instead');
-    assert.deepEqual(fingerprint(parse(imported)), w.baseline, 'imported text or structural fingerprint changed');
-    assert.deepEqual(fingerprint(documents.get(path.join(root, `dist/weeks/${w.id}/index.html`))), w.baseline, 'built content differs from imported baseline');
+    assert.equal(sha(imported), w.editorial?.sha256 || w.importedSha256, 'unexpected changes to textbook source');
+    const sourceDoc = parse(imported);
+    if (w.editorial) assert.equal(sha(JSON.stringify(fingerprint(sourceDoc))),w.editorial.fingerprintSha256,'source differs from audited revision');
+    else assert.deepEqual(fingerprint(sourceDoc),w.baseline);
+    cleanReferences(article(sourceDoc), site.base+'sources/');
+    const revised=fingerprint(sourceDoc);
+    const published = fingerprint(documents.get(path.join(root, `dist/weeks/${w.id}/index.html`)));
+    assert.deepEqual(published,revised,'built lesson differs from revised material');
+    assert.equal(published.blocks.source,0,'citation in teaching body');
+    assert.deepEqual(published.math,w.baseline.math,'published equations changed');
+    assert.deepEqual(published.svg,w.baseline.svg,'published figures changed');
     if (options.originals) {
       const bytes = await fs.readFile(path.resolve(root, options.originals, w.filename));
       assert.equal(sha(bytes), w.originalSha256, 'original changed since import');

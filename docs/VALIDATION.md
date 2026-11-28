@@ -57,3 +57,11 @@ GitHub Actions 在部署前使用 Node.js 24 重新构建，并运行内容验�
 - 线上首页、第05/06周、search-index.json、site-manifest.json均HTTP 200，下载字节的SHA-256与本地正式子路径构建完全一致。线上新增公式、分类系统和负荷特征表截图已查看。
 - GitHub API读取本次提交的公开树，共75个条目，无原始PDF、提示词、备份、node_modules、dist或output测试产物。原有未跟踪提示词仍留在本机且未暂存。
 - 先同步远端两笔README更新，保留其精简版及说明，再加入本轮资料路径和记录链接；未强推。本文公网验收记录单独使用 `[skip ci]` 提交，不改变上述已验证的网站内容。
+
+## Editorial revisions
+
+Edit the relevant file in `source/weeks/` or `source/topics/`. Keep the underlying source locators and unchanged formulas, figures, code and anchors. During the build those locators are collected under `sources/`; they do not interrupt the reading text.
+
+1. Run `node scripts/audit-editorial.mjs <reviewed-prior-git-revision>` to verify preserved anchors and protected content before recording revised fingerprints. It does not change the historical import baseline.
+2. Run `node scripts/revise-textbook.mjs` to rebuild the portable textbook, its search index and the existing compatibility copies.
+3. Run `npm test` and `npm run test:browser` before deployment.

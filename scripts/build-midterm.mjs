@@ -1,6 +1,7 @@
+import { collectReferences, cleanReferences } from './references.mjs';
 import postcss from 'postcss';
-import {read,json,write,all,attr,set,text,norm,article,bookHeader,headings,esc,parse,serializeOuter,sourceReferenceId,weekForFilename} from './lib.mjs';
-export async function buildMidterm({shell,url,manifest,references,searchIndex}) {
+import {read,json,write,all,attr,set,text,norm,article,bookHeader,headings,esc,parse,serializeOuter,weekForFilename} from './lib.mjs';
+export async function buildMidterm({shell,url,manifest,references,external,searchIndex}) {
  const meta=await json('source/topics/midterm.json'),doc=parse(await read('source/topics/midterm.html')),body=article(doc);
  const css=postcss.parse(all(doc,n=>n.tagName==='style').map(text).join('\n'));
  css.walkRules(rule=>{
@@ -8,21 +9,15 @@ export async function buildMidterm({shell,url,manifest,references,searchIndex}) 
   if(!selectors.length)rule.remove();else rule.selector=selectors.map(s=>`.lesson-content ${s}`).join(', ');
  });
  await write('dist/assets/week-midterm.css',css.toString());
- let current='page-title';
+ collectReferences(body,'midterm',references,external);
+ cleanReferences(body,url('sources/'),{midterm:true});
  for(const n of all(body)) {
-  if(/^h[2-4]$/.test(n.tagName))current=attr(n,'id');
   if(n.tagName!=='a')continue;
   const href=attr(n,'href')||'';
   const match=/^(?:\.\/)?([^/#]+\.html)(#.*)?$/.exec(href);
   const week=match&&weekForFilename(manifest.weeks,match[1]);
   if(week){set(n,'href',url(`weeks/${week.id}/`)+(match[2]||''));continue;}
-  if(!/^https?:/.test(href)&&/\.pdf(?:#|$)/i.test(href)) {
-   const id=sourceReferenceId(href);
-   if(!references.has(id))references.set(id,{id,file:decodeURIComponent(href.split('#')[0]).split('/').pop(),page:/#page=(\d+)/.exec(href)?.[1]||null,occurrences:[]});
-   const ref=references.get(id);
-   if(!ref.occurrences.some(o=>o.week==='midterm'&&o.anchor===current))ref.occurrences.push({week:'midterm',anchor:current});
-   set(n,'href',url('sources/')+'#'+id);set(n,'title','来源说明与仓库原始资料；PDF 实际页序');
-  }
+
  }
  // Record each knowledge block and each nested example/answer independently.
  const records=[];let active,trail=[];

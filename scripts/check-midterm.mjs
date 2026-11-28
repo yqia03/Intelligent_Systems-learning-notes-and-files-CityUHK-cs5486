@@ -1,12 +1,17 @@
+import { cleanReferences } from './references.mjs';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {read,json,write,sha,all,attr,hasClass,text,article,fingerprint,args,parse,fs,path,root} from './lib.mjs';
 import {prepareIndex,search} from '../web/search-core.js';
 const meta=await json('source/topics/midterm.json');
 const source=await read('source/topics/midterm.html'),doc=parse(source),built=parse(await read('dist/midterm/index.html'));
-assert.equal(sha(source),meta.importedSha256,'re-import edited standalone content');
-assert.deepEqual(fingerprint(doc),meta.baseline);
-assert.deepEqual(fingerprint(built),meta.baseline,'build must preserve every formula, example and source passage');
+assert.equal(sha(source),meta.editorial?.sha256||meta.importedSha256,'unexpected changes to revision source');
+if (meta.editorial) assert.equal(sha(JSON.stringify(fingerprint(doc))),meta.editorial.fingerprintSha256);
+else assert.deepEqual(fingerprint(doc),meta.baseline);
+cleanReferences(article(doc),'sources/',{midterm:true});
+assert.deepEqual(fingerprint(built),fingerprint(doc),'build must preserve the editorial revision');
+assert.deepEqual(fingerprint(built).math,meta.baseline.math,'revision equations changed');
+assert.equal(fingerprint(built).blocks.source,0,'citation in teaching body');
 const options=args();
 if(options.originals)assert.equal(sha(await fs.readFile(path.resolve(root,options.originals,meta.filename))),meta.originalSha256,'standalone changed after import');
 const blocks=all(article(built),n=>attr(n,'data-review-block'));
@@ -19,7 +24,7 @@ for(const block of blocks){
  assert(all(block,n=>hasClass(n,'review-backlinks')).length===1,`${id} needs precise original notes`);
  const back=all(block,n=>n.tagName==='a'&&attr(n,'data-return-review'));
  assert(back.length&&back.every(n=>/\/weeks\/0[1-6]\/#.+/.test(attr(n,'href'))),`specific original anchors ${id}`);links+=back.length;
- assert(all(block,n=>hasClass(n,'source')).length>0,`source ${id}`);
+ assert(all(block,n=>hasClass(n,'source')).length===0,`inline source ${id}`);
  assert(text(block).length>200,`substantive review ${id}`);
  assert(['理解','计算','两者'].includes(attr(block,'data-review-mode')));
 }

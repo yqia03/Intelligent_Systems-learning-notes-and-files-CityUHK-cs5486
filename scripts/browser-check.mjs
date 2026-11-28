@@ -209,18 +209,17 @@ try {
       await answer.locator('summary').click(); assert(await answer.evaluate(e => e.open));
     }
   });
-  await scenario('new PDF citations open source descriptions and return to the course', async () => {
+  await scenario('centralized references keep PDF pages and chapter backlinks', async () => {
     for (const [week, file] of [['05', 'SVR.pdf'], ['05', 'SVR-tutorial.pdf'], ['05', 'NPL-LS_SVM.pdf'], ['05', 'LS-SVM-load.pdf'], ['06', 'Adaptive Resonance Theory.pdf']]) {
-      await visit(page, `weeks/${week}/`);
-      const citation = page.locator(`.textbook-body a[title^="${file}"]`).first();
-      assert.equal(await citation.count(), 1, `missing source citation ${file}`);
-      const href = await citation.getAttribute('href'); assert(href.includes('/sources/#ref-'), `unconverted PDF citation ${file}`);
-      await citation.click(); await page.waitForLoadState('networkidle');
-      const id = new URL(page.url()).hash.slice(1), ref = page.locator(`[id="${id}"]`);
-      assert((await ref.textContent()).includes('PDF 实际页序'), `missing actual PDF page for ${file}`);
-      assert.equal(await ref.locator('xpath=ancestor::section').locator('h2').textContent(), file);
-      const backlink = ref.locator(`a[href*="/weeks/${week}/#"]`).first();
-      assert.equal(await backlink.count(), 1); await backlink.click(); await page.waitForLoadState('networkidle');
+      await visit(page, `weeks/${week}/#sources`);
+      assert.equal(await page.locator('.textbook-body .source,.textbook-body a[href*=".pdf"]').count(), 0);
+      await page.locator('.lesson-appendix-link a').click();
+      await page.waitForLoadState('networkidle');
+      const section = page.locator('.site-reference-group').filter({has:page.getByRole('heading',{name:file,exact:true})});
+      assert.equal(await section.count(),1,`missing source ${file}`);
+      const backlink = section.locator(`li a[href*="/weeks/${week}/#"]`).first();
+      assert.equal(await backlink.count(), 1);
+      await backlink.click(); await page.waitForLoadState('networkidle');
       assert(page.url().includes(`/weeks/${week}/#`));
       assert.equal(await page.locator(`[id="${decodeURIComponent(new URL(page.url()).hash.slice(1))}"]`).count(), 1);
     }
@@ -258,8 +257,10 @@ try {
     await page.locator('#site-continue').click();
     await page.waitForFunction(() => scrollY > 1000);
     await visit(page, 'weeks/03/#sources');
-    const y = await page.locator('#sources').evaluate(e => e.getBoundingClientRect().top);
-    assert(y >= 60 && y <= 240, `explicit anchor not respected: ${y}`);
+    const { y, atEnd, height } = await page.locator('#sources').evaluate(e => ({
+      y:e.getBoundingClientRect().top, atEnd:Math.abs(document.documentElement.scrollHeight-innerHeight-scrollY)<3, height:innerHeight
+    }));
+    assert(y >= 60 && (y <= 240 || (atEnd && y < height)), `explicit anchor not visible: ${y}`);
   });
   await scenario('mobile navigation and answer interaction', async () => {
     await page.setViewportSize({ width:390, height:844 }); await visit(page, 'weeks/12/');

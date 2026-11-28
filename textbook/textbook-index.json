@@ -105,56 +105,60 @@
   ],
   "pages": [
     {
-      "path": "index.html",
-      "sha256": "502aebc754444593c77d7d2d215113fb276345d9854b0070172e6c4a7575e76d"
-    },
-    {
       "path": "chapters/week01.html",
-      "sha256": "b883b02726bba557d95b01f2884f9ab49cac17f1ba172222071f8d194b3f383d"
+      "sha256": "eae2fb70109202c4b1ae39af91d4c3340b1fa527b4030ab8db8504c918d62bbe"
     },
     {
       "path": "chapters/week02.html",
-      "sha256": "8f8a772ffcf573d6aee825482f647466a8eb4b30c3c7bcc7ba94641bd0bd1968"
+      "sha256": "4fb68a4ce666abb7149b38167271ad1bef2ac32b414eed4b207666475fbe19dc"
     },
     {
       "path": "chapters/week03.html",
-      "sha256": "e49040c8aa6463a0102a1427d94bb92682ccf52753b227bde236ea2d00734676"
+      "sha256": "e944acf7a75642bd845122fda846bc3c06f15b1cd5e37531eb79257b0c2b25ac"
     },
     {
       "path": "chapters/week04.html",
-      "sha256": "49357180df1c6ca02d0c87679e55b8113e37b8534c96284b7565f3542820b02b"
+      "sha256": "55cfb905d35cb2d9117b40fdd532a5081342f91262088be4568f434785b00340"
     },
     {
       "path": "chapters/week05.html",
-      "sha256": "591b795a02bdb54d1298d22f83f9f0cfce77608d9c12b9231da87e23e87c4d63"
+      "sha256": "bad2baf5d14023c5360fef8528078e3e176032ef2c3653a8b35642ff4aba380f"
     },
     {
       "path": "chapters/week06.html",
-      "sha256": "26b109c14a7138b66d715e8047a9f27519ef7fd4434e2342cd3a4850fb847e6b"
+      "sha256": "5d279d024a2a87dbdb3a51af5da491259c53dd846903377180e8a883c4bb0483"
     },
     {
       "path": "chapters/week07.html",
-      "sha256": "61e70700b306c867c7f921d1257eaf8e8b1cfc6809ded7f6553bfef85c8fa337"
+      "sha256": "4dfddd9797bc10ba468e12b636ff00a25a3131c1aff9b3c7d8e7637390acd2bd"
     },
     {
       "path": "chapters/week08.html",
-      "sha256": "be6188a0bbd695ce39d2c6c29f878f6baa53a9b44655e4ae5b4db9dea737d428"
+      "sha256": "2a743aca3ad5505ba27ed4f6179eb3d3d1f51a77e6678e9647438898d4d7a437"
     },
     {
       "path": "chapters/week09.html",
-      "sha256": "c64e2f26085cd957997171277ad537c21255bb224f0a8cea3c1a42d815330ebc"
+      "sha256": "e5eb02bfc477e2744e7919e83e0d08de5fcb1c9bfa5c2d5e8f55ec720df073a0"
     },
     {
       "path": "chapters/week10.html",
-      "sha256": "f6a5b99656435eab7444add684af19a0b6dcd79a7f87df943a9b46be951c3a88"
+      "sha256": "de39187e6663e9e74bc8d2e72565fd62be1eaa3b56953223db0aa2079be939f3"
     },
     {
       "path": "chapters/week11.html",
-      "sha256": "fcfe17e4f7041e24a46a699c2d9e3b7b7ea4cccbef9955168887b38839a15d2a"
+      "sha256": "007d32f5d0f8b27edf3ea41f52f4ff08ec103c2f02c97f9b31b15bfc5b84309d"
     },
     {
       "path": "chapters/week12.html",
-      "sha256": "73e0a674078cc1191e739edd1caee96cb8b744931807c45a6fcac4bf97efb2b8"
+      "sha256": "024ff16efa0e9bea34c994c7a7f6eed177452e0349509c703746337a0b95de63"
+    },
+    {
+      "path": "index.html",
+      "sha256": "55a229193a5d2e643af1ae907ff70f93363f58815f5ea1a54a2d28a8741c51ae"
+    },
+    {
+      "path": "references.html",
+      "sha256": "63e1f0723cfedfd6057e25640b1f275963e5d5318dd2842198974d5a6da570dc"
     }
   ],
   "sections": [
@@ -177,7 +181,7 @@
     {
       "path": "index.html",
       "anchor": "source-coverage",
-      "title": "Source coverage（来源覆盖）",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         0,
@@ -744,7 +748,7 @@
     {
       "path": "chapters/week01.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制）",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1,
@@ -1222,7 +1226,7 @@
     {
       "path": "chapters/week02.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制）",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1,
@@ -1665,7 +1669,7 @@
     {
       "path": "chapters/week03.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制）",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1,
@@ -2017,7 +2021,7 @@
     {
       "path": "chapters/week04.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制）",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1,
@@ -2453,7 +2457,7 @@
     {
       "path": "chapters/week05.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制） · 10",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1,
@@ -2775,7 +2779,7 @@
     {
       "path": "chapters/week06.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制） · 8",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1,
@@ -3148,7 +3152,7 @@
     {
       "path": "chapters/week07.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制） · 10",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1,
@@ -3479,7 +3483,7 @@
     {
       "path": "chapters/week08.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制） · 10",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1,
@@ -3756,7 +3760,7 @@
     {
       "path": "chapters/week09.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制）",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1
@@ -4161,7 +4165,7 @@
     {
       "path": "chapters/week10.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制）",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1
@@ -4514,7 +4518,7 @@
     {
       "path": "chapters/week11.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制）",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1
@@ -4815,7 +4819,7 @@
     {
       "path": "chapters/week12.html",
       "anchor": "sources",
-      "title": "Sources and limitations（来源与资料限制）",
+      "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
         1
@@ -4829,6 +4833,15 @@
       "source_ids": [
         1
       ]
+    },
+    {
+      "path": "references.html",
+      "anchor": "references-title",
+      "title": "References（参考资料）",
+      "aliases": [
+        "参考资料"
+      ],
+      "source_ids": []
     }
   ]
 }

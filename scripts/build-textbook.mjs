@@ -2,7 +2,7 @@ import { root, json, sha, fs, path } from './lib.mjs';
 
 export async function buildTextbook() {
   const index = await json('textbook/textbook-index.json');
-  if (index.generated_by !== 'learning-notes' || index.scope_root !== '..' || index.pages.length !== 13) throw new Error('Unexpected portable textbook index');
+  if (index.generated_by !== 'learning-notes' || index.scope_root !== '..' || index.pages.length !== 14) throw new Error('Unexpected portable textbook index');
   async function copy(relative) {
     const source = path.resolve(root, relative);
     if (!source.startsWith(root + path.sep) || await fs.realpath(source) !== source) throw new Error(`Unsafe textbook resource: ${relative}`);

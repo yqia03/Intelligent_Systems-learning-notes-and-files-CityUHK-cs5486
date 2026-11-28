@@ -4,7 +4,7 @@ import { root, json, sha, fs, path, parse, all, attr } from './lib.mjs';
 const index = await json('textbook/textbook-index.json');
 assert.equal(index.schema_version, 1);
 assert.equal(index.scope_root, '..');
-assert.equal(index.pages.length, 13);
+assert.equal(index.pages.length, 14);
 const sourceDocs = new Map();
 for (const page of index.pages) {
   const relative = `textbook/${page.path}`;

@@ -83,6 +83,9 @@ try {
   });
   await scenario('rebased PDF source', async () => {
     await visit(page, 'textbook/chapters/week01.html');
+    assert.equal(await page.locator('.textbook-body a[href*=".pdf"]').count(),0);
+    await page.locator('.lesson-appendix-link a').click();
+    await page.waitForURL(url=>url.pathname.endsWith('/textbook/references.html'));
     const pdf = page.locator('a[href*=".pdf"]').first();
     const href = await pdf.getAttribute('href'); assert(href, 'PDF citation missing');
     const target = new URL(href, page.url());

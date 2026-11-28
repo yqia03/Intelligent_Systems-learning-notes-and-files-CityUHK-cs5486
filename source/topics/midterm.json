@@ -1472,5 +1472,9 @@
       "title": "Cross-model concepts（跨模型关键词与判断）"
     }
   ],
-  "examples": 76
+  "examples": 76,
+  "editorial": {
+    "sha256": "28e70543e503244265b087b509dc48a5383b8184a6c1e2247ad873fec8705eb8",
+    "fingerprintSha256": "2e5663ee6b083d3b1f6729600fdc0d954f4458aa16e33410755cd3d29d1a64d2"
+  }
 }
