@@ -1,8 +1,15 @@
 import { collectReferences, cleanReferences } from './references.mjs';
 import postcss from 'postcss';
-import {read,json,write,all,attr,set,text,norm,article,bookHeader,headings,esc,parse,serializeOuter,weekForFilename} from './lib.mjs';
+import {read,json,write,all,attr,set,text,norm,article,bookHeader,headings,esc,parse,serializeOuter,weekForFilename,fs,path,root} from './lib.mjs';
 export async function buildMidterm({shell,url,manifest,references,external,searchIndex}) {
  const meta=await json('source/topics/midterm.json'),doc=parse(await read('source/topics/midterm.html')),body=article(doc);
+ const examPath='materials/midterm/CS5486-midterm-questions-photo-transcription.pdf';
+ await write(`dist/${examPath}`,await fs.readFile(path.join(root,examPath)));
+ const exam=`<section class="callout" aria-labelledby="midterm-questions">
+  <h2 id="midterm-questions">期中题目 · 照片转录版</h2>
+  <p>根据手写照片转录，共 4 题，涵盖模型比较、激活函数求导、RBF 网络分类 XNOR 和 LS-SVM 计算。年份与学期均待确认。</p>
+  <p><a href="${url(examPath)}">查看期中题目 PDF</a></p>
+ </section>`;
  const css=postcss.parse(all(doc,n=>n.tagName==='style').map(text).join('\n'));
  css.walkRules(rule=>{
   const selectors=postcss.list.comma(rule.selector).filter(s=>! /^(?::root|html|body|main)(?:\[.*\])?$/.test(s.trim())&&!/\.(?:book-bar|book-layout|book-sidebar|book-footer|book-mark|book-label|toc|skip-link|sidebar-note|nav-label|local-only)(?:\b|[ .:#])/.test(s));
@@ -34,6 +41,6 @@ export async function buildMidterm({shell,url,manifest,references,external,searc
  }
  visit(body);searchIndex.push(...records.map(r=>({...r,text:norm(r.text)})).filter(r=>r.text));
  const toc=`<ol class="site-chapter-list">${headings(doc).map(h=>`<li class="site-toc-level-${h.tagName[1]}"><a href="#${esc(attr(h,'id'))}">${esc(norm(text(h)))}</a></li>`).join('')}</ol>`;
- await write('dist/midterm/index.html',shell({title:'期中考试复习特别篇：从基础到 MAXNET',route:'midterm/',week:meta,toc,body:`<div class="lesson-content">${serializeOuter(bookHeader(doc))}${serializeOuter(body)}</div>`}));
+ await write('dist/midterm/index.html',shell({title:'期中考试复习特别篇：从基础到 MAXNET',route:'midterm/',week:meta,toc,body:`<div class="lesson-content">${serializeOuter(bookHeader(doc))}${exam}${serializeOuter(body)}</div>`}));
  return meta;
 }

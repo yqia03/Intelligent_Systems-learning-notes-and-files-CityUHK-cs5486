@@ -33,6 +33,16 @@
       "purpose": "Original course slides and course overview"
     },
     {
+      "path": "materials/midterm/CS5486-midterm-questions-photo-transcription.pdf",
+      "source_relative_path": "output/pdf/ML-exam-questions-source-unverified.pdf",
+      "bytes": 173909,
+      "sha256": "ab26c3c5a5d82f77944ffc8116af2f15b768b0808bca4a672ca8a9f5bb5d67f6",
+      "source_sha256": "82be3b6ab9a5c088aaca813de0381a2db7e839ef40d6a61300b16aa153244c9f",
+      "sanitized": false,
+      "modified": true,
+      "purpose": "Four midterm questions transcribed from handwritten photos. Course header and PDF title corrected to CS5486 Intelligent Systems. Exam year and semester unverified."
+    },
+    {
       "path": "materials/midterm/CS5486-期中Cheatsheet-双面五栏.pdf",
       "source_relative_path": "作业归档/期中考试资料/CS5486-期中Cheatsheet-双面五栏.pdf",
       "bytes": 278712,

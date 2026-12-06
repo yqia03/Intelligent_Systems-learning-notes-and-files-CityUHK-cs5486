@@ -21,6 +21,7 @@ Assignment 栏目分别介绍三次作业的任务要求。Assignment 1、2 附�
 | `materials/prompts/` | 已去除本机路径的教材生成提示词归档 |
 | `materials/midterm/` | 期中 PDF、LaTeX 源码、构建脚本、验证记录与项目压缩包 |
 
+根据手写照片转录的期中题目共 4 题，年份与学期均待确认。[期中题目 · 照片转录版（PDF）](materials/midterm/CS5486-midterm-questions-photo-transcription.pdf)
 
 ## 文件与许可
 
