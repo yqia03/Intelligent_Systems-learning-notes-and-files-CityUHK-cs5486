@@ -157,6 +157,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 @media print { .math-inline, .math-inline-scroll, p > math[display="inline"], li > math[display="inline"] { overflow:visible; max-width:none; } }
 </style></head><body><main><header class="book-header"><p class="eyebrow">LEARN · UNDERSTAND · APPLY</p><h1 id="page-title">Week 04 · RBF Networks and Hard-margin SVM（径向基网络与硬间隔支持向量机）</h1><p class="book-subtitle">局部响应怎样产生非线性表示，最大间隔为什么要约束尺度？</p></header><article class="textbook-body"><section>
 <h2 id="start">Learning route（学习路线）</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=139" data-section="start" data-locator="PDF 第 139–165 页">CS5486.pdf，PDF 第 139–165 页</a></p>
 <p>把四个点放在正方形的四角，让对角上的两点属于同一类。一条直线分不开，先问能不能换一组坐标；换完以后，若有许多条直线都分得开，再问哪条能离两边的数据都远一些。第一个问题用 RBF、FLN 或 ELM 改写表示；第二个由硬间隔 SVM 选择边界。</p>
 <div class="learning-goals"><strong>学完后，你应能独立完成：</strong><ul><li>说明“对输入非线性”与“对待训练权重线性”为何可以同时成立，写出特征矩阵并求线性输出权重。</li><li>逐点算出 XOR 的两个 RBF 特征，画出两种空间中的点，检查给定分类线是否正确。</li><li>比较 RBF、FLN、ELM 如何产生特征，以及哪些参数固定、哪些参数需要求解。</li><li>由点到超平面的距离推导最大间隔，再从 hard-margin primal 推到 dual，解释每个 KKT 条件。</li><li>对一个小数据集求最优超平面、支持向量、间隔及新样本预测，并检查答案是否真的最优。</li></ul></div>
 <p>本教材可从头独立阅读，不要求已有前几周教材。主范围为 <a href="../../Lecture_slides_full%20semester.pdf#page=115">Lecture_slides_full semester.pdf，PDF 实际第 115–141 页</a>及对应的 <a href="../../CS5486a-2026.pdf#page=139">CS5486a-2026.pdf，实际第 139–165 页</a>；软间隔及后续内容另章展开。辅助材料按文末索引限定使用，Tutorial 文件名中的“7”是文件编号，不是本教材周数。所有页码均从 PDF 第一页起计数。</p>

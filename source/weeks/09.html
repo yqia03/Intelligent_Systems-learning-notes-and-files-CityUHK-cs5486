@@ -227,6 +227,12 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 <p>读图时先看横轴 0：两条曲线已经不同；再向右看，两者都下降，Metropolis 始终更高。温度趋于很高时，对固定有限的能量差，Metropolis 接近 1，Logistic 接近 1/2；所以“高温更随机”不等于两者都接近必然接受。</p>
 <div class="callout misconception"><span class="callout-title">经核实的条件补充 · T = 0 不能直接代入分母</span><p>课件写 <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>≥</mo><mn>0</mn></mrow></math></span>，但显示的公式在 <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow></math></span> 没有定义。实际计算用 <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow></math></span>；零温指 <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></math></span> 的极限。此时正 ΔE 的接受率趋于 0，负 ΔE 趋于 1；ΔE = 0 时两规则仍分别为 1 和 1/2。</p></div>
 <p class="memory-cue"><strong>记忆线索：</strong>先统一新减旧，再按所选规则判断；两条规则对改善并不相同。</p><div class="checkpoint"><p><strong>理解检查：</strong>ΔE=0 时两种规则分别怎样处理？</p><details><summary>查看解析</summary><p class="answer">Metropolis 必接受；Logistic 的接受概率为 1/2。</p></details></div>
+<h3 id="cooling-acceptance-curves">Metropolis vs. Logistic（固定能量差来看降温）</h3>
+<div class="importance"><span class="rating">★★★★☆ · 4/5 重要方法</span><span>固定候选变化再比较不同温度，可以解释降温对改善、变差和平价移动的不同影响。</span></div>
+<p>新版课件曲线的横轴是候选能量减去当前能量 Δ<i>E</i>。选择一个横坐标，沿竖线比较不同温度的曲线，就能只观察降温的作用。假设候选能量高出 1，温度从 1 降到 0.5。Metropolis 的接受概率从约 0.368 降到 0.135，Logistic 从约 0.269 降到 0.119。这里同样的上坡一步，在更冷时更难走。</p>
+<p>再移到横轴左边，固定 Δ<i>E</i> = −1。Metropolis 两次都接受；Logistic 的概率却从约 0.731 <em>升至</em> 0.881，因为更冷时它更偏向改善。最后看两边之间的平价点 Δ<i>E</i> = 0。只要温度为正，Metropolis 在这里总取 1，Logistic 总取 1/2。令温度从正侧趋近零，这两个平价值仍各自保留。讨论零温行为时应取极限，避免在公式分母里直接代入零。</p>
+<p class="memory-cue">先锁定横轴上的能量差，再读不同温度。降温会排斥上坡，对改善和平价移动则要看所选规则。</p>
+<p class="source">课程讲义 <a href="../../materials/lectures/CS5486.pdf#page=251" data-locator="第 251–255 页">CS5486.pdf，第 251–255 页</a>。第 252、254 页有曲线，第 255 页比较两种规则。数值按第 251、253 页公式计算。</p>
 <h3 id="tangent">Tangent（切线）：课件中的 T 和 2T 从哪里来</h3>
 <div class="importance"><span class="rating">重要性：★★★☆☆ · 3/5 理解支撑</span><span>理由：解释课件的几何描述，避免把切线截距误读为概率变成零的阈值。</span></div>
 <p class="source">原资料内容：<a href="../../Lecture_slides_full%20semester.pdf#page=224">Lecture_slides_full semester.pdf，实际页序 224–225；以下代数为教学补充</a>。</p>
@@ -264,6 +270,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="thermal">Boltzmann machine and mean field（玻尔兹曼机与均值场）</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=256" data-section="thermal" data-locator="PDF 第 256–263 页">CS5486.pdf，PDF 第 256–263 页</a></p>
 <h3 id="boltzmann">Boltzmann machine（玻尔兹曼机）：用能量偏好分配状态概率</h3>
 <div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：明确随机状态、对称连接与热平衡的关系，是翻转公式及 mean field 的前提。</span></div>
 <p class="source">原资料内容：<a href="../../Lecture_slides_full%20semester.pdf#page=230">Lecture_slides_full semester.pdf，实际页序 230–231</a>。</p>
@@ -324,6 +331,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="unit-b">Echo State Network（回声状态网络）与时序建模</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=272" data-section="unit-b" data-locator="PDF 第 272–274 页">CS5486.pdf，PDF 第 272–274 页</a></p>
 <h3 id="esn-idea">Echo State Network（回声状态网络，ESN）为什么需要一个储备池</h3>
 <div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：先理解时序建模目的，才能正确解释固定连接、活动状态和读出训练。</span></div>
 <p class="source">原资料内容：<a href="../../Lecture_slides_full%20semester.pdf#page=242">Lecture_slides_full semester.pdf，实际页序 242–244</a>。</p>

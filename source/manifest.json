@@ -322,8 +322,8 @@
         "Namespace references within 3 SVGs."
       ],
       "editorial": {
-        "sha256": "ed85e16ccb7f52343cf28ebf92c5f9e3ed7157b8f6a7f65f0879109296c16281",
-        "fingerprintSha256": "9c5c3e55b68b6e37ec9ac351f4997f3dcb3120d7e4b168a132913e6659fe08e7"
+        "sha256": "2fe975767b415b10eb8b89ad9bab8e1f12b3888cd9ed860194d7ed8d6a46a7d9",
+        "fingerprintSha256": "56b1b22a8f041f00bca97157f62bef9b8a2c03dd2046a9ee998b0d655682310e"
       }
     },
     {
@@ -659,8 +659,8 @@
         "Extract 2 PNG images without recompression; retain pixel dimensions and alt text."
       ],
       "editorial": {
-        "sha256": "bda1e3e0d4b169e761a6ee0fe5573d83f44b442674e00c81c50cf7b017a749a1",
-        "fingerprintSha256": "16f577e61c7426f9ab8c68268a41683f109212218ba5a0aad086877d258742b6"
+        "sha256": "f86fb9c02429d193ac6e3477fcfb1ae352a954e2578ee54ae1bf707a0df1d50e",
+        "fingerprintSha256": "678ed03e35e79f70678b47639697c1211340894108a74a39a214ba2d99809d7c"
       }
     },
     {
@@ -1329,8 +1329,8 @@
         "Extract 1 PNG images without recompression; retain pixel dimensions and alt text."
       ],
       "editorial": {
-        "sha256": "a13656c32bcac6fbc1db6bdc7646b63d91b362c502c22e494ded4a26cef10c0c",
-        "fingerprintSha256": "b0a2def90996df01bb8f63ee5197dc0c289b6746d65df9f141a9ff6316d899d3"
+        "sha256": "a8fa781376388e6f97ac2231c87077c761a9e6717ed7a425de34f91ca39ce857",
+        "fingerprintSha256": "f0434ff610fb885c7ddcdbab53c9b153fb2fbed51222153b17421242f2a9037c"
       }
     },
     {
@@ -2117,8 +2117,8 @@
         "Namespace references within 6 SVGs."
       ],
       "editorial": {
-        "sha256": "c109be8901ec6c9c41afa1ae7c8ef0fad38f96212a7e6fc67c46dbe96a03c059",
-        "fingerprintSha256": "b040e9056a58b45d1feb171164d924ebb917c1eb44f1f227b3d21ca9d109cf0a"
+        "sha256": "5f1c3a413816aa964408c53af7f8952e666d686eb5f94735f9bf69e69bfd9153",
+        "fingerprintSha256": "89d0f68b217317e86253780dc7f9344251c7af33b410f1a60dabef2286a8daf3"
       }
     },
     {
@@ -2542,8 +2542,8 @@
         "Extract 2 PNG images without recompression; retain pixel dimensions and alt text."
       ],
       "editorial": {
-        "sha256": "11b30ba911490ae5cff9056059a1010104d488cf921a4eaa6e47330b345e6d10",
-        "fingerprintSha256": "fc78d4f646fef0af7e066e6aee20926232594a31e81d0f1ad2218f50b1bb97b4"
+        "sha256": "6e095c03310a9ae57ba78913a0af70fa2fbd0c53bd3f4a44164960b50bb8c5fe",
+        "fingerprintSha256": "96682f8bb4b19fe93422a1fe85bb9e4eaf9424df5767e3b253b465856e3d22e9"
       }
     },
     {
@@ -2913,8 +2913,19 @@
         "Extract 6 PNG images without recompression; retain pixel dimensions and alt text."
       ],
       "editorial": {
-        "sha256": "6da44fc143aadd6feab21d926c133b1ec81cf6561a393ec32a36e82ef088118c",
-        "fingerprintSha256": "228d43283220efc377c4596ebc4c1ee9e54b2037460e8e5423d14171675609f9"
+        "sha256": "26a24e4b707678f36c9f20a415b3f9ac06d75638c0ea7fe5d6cfd60737369491",
+        "fingerprintSha256": "34f7b2d618ac8fb7e6765c841ea282df473df1a21d8d994f268de4620ca9fb00",
+        "counts": {
+          "h2": 9,
+          "h3": 24,
+          "h4": 14,
+          "math": 87,
+          "svg": 5,
+          "img": 6,
+          "table": 11,
+          "details": 27,
+          "summary": 27
+        }
       }
     },
     {
@@ -3587,8 +3598,19 @@
         "Extract 1 PNG images without recompression; retain pixel dimensions and alt text."
       ],
       "editorial": {
-        "sha256": "ce5c44a3614bdc8889fb68ce10cf628073e1a8f0942749f01514c7a19cd8bc64",
-        "fingerprintSha256": "34682f0f6ffa88a09550b349bd834663c13213b71b0cfb73bc59537b878cc879"
+        "sha256": "10ec86b608bdca897353089a8bdd152050397cf05b01b7db010fcda34d5cef9e",
+        "fingerprintSha256": "816b525a98463e87712eadd516515bbeb1718b5406b239a4d78cccb814b37ec0",
+        "counts": {
+          "h2": 11,
+          "h3": 35,
+          "h4": 8,
+          "math": 430,
+          "svg": 4,
+          "img": 1,
+          "table": 9,
+          "details": 36,
+          "summary": 36
+        }
       }
     },
     {
@@ -4300,8 +4322,19 @@
         "Extract 4 PNG images without recompression; retain pixel dimensions and alt text."
       ],
       "editorial": {
-        "sha256": "4d1ec37c13d5bfc44c36cea9b3e04297acadc1a012a8bdcfe64eb421fb3533a5",
-        "fingerprintSha256": "6855027ed3838b344c4424a238bcec08abae214f3b9ba294cc0677afd6c96737"
+        "sha256": "3ce0f1ed8c1865c05a32a8cbbaee2642b7cfc8f55b6cdf8442f81b95514a9c00",
+        "fingerprintSha256": "887c62dd8fe0dafdde6c754bc3e3108b8ca4f0e1cc5baa684baa0d0eefbfc62e",
+        "counts": {
+          "h2": 11,
+          "h3": 26,
+          "h4": 9,
+          "math": 452,
+          "svg": 3,
+          "img": 4,
+          "table": 8,
+          "details": 30,
+          "summary": 30
+        }
       }
     },
     {
@@ -4801,8 +4834,19 @@
         "Extract 3 PNG images without recompression; retain pixel dimensions and alt text."
       ],
       "editorial": {
-        "sha256": "3430e3e2e0d3e60b4f455b670b76feafc84e9c9bb32b2cd021184793924ac2bf",
-        "fingerprintSha256": "39657e8da614ab90955399b6a84fd32c4496479ffa1d914e493c047577fb142f"
+        "sha256": "98c1936b445ab12f7e21685ff56a564e5a551ca84b1ec33b50e8037f66382110",
+        "fingerprintSha256": "1277219f37fa79b79f368a1014e862fa187b9d7e8424a3e42d3f67a5e55c8e0d",
+        "counts": {
+          "h2": 8,
+          "h3": 23,
+          "h4": 9,
+          "math": 270,
+          "svg": 4,
+          "img": 3,
+          "table": 7,
+          "details": 28,
+          "summary": 28
+        }
       }
     },
     {
@@ -5357,8 +5401,19 @@
         "Namespace references within 10 SVGs."
       ],
       "editorial": {
-        "sha256": "b4501a065f6ef5ba62d2b526f30c927b72f04bb65fc2a54640c54a5870f80a07",
-        "fingerprintSha256": "a115fbeac5c9d525a3568de29fa86de337f13902b4af353b27bdd665118212ed"
+        "sha256": "485361bb430dc4684af09e9d907a9557be9c2efc74446742d43755815a661d45",
+        "fingerprintSha256": "726445e8743c0f3c0b88470adfec0a47cdcdfd77326b2cfc7356ab01eba5fb38",
+        "counts": {
+          "h2": 12,
+          "h3": 38,
+          "h4": 0,
+          "math": 325,
+          "svg": 11,
+          "img": 0,
+          "table": 8,
+          "details": 44,
+          "summary": 44
+        }
       }
     },
     {
@@ -5611,8 +5666,19 @@
         "Extract 1 PNG images without recompression; retain pixel dimensions and alt text."
       ],
       "editorial": {
-        "sha256": "b1a8cf8c314f8498b75b3b9a8753eb6dc486dabe4a4046b7ff2bb98738da25f3",
-        "fingerprintSha256": "81f8de3f0fbb795f8cc7ad33fcdc96829f0ccdabae4856a32501b29d7f0a0879"
+        "sha256": "5e79e1f910ab05f68b684ab669e42dc4e1f7bc8f47edb77a765bfdfabcd829ee",
+        "fingerprintSha256": "8270fbe612ce922f829b9591d27e788ec07c15b0b767a001eec2b9386613447d",
+        "counts": {
+          "h2": 11,
+          "h3": 34,
+          "h4": 6,
+          "math": 15,
+          "svg": 4,
+          "img": 1,
+          "table": 16,
+          "details": 42,
+          "summary": 42
+        }
       }
     },
     {
@@ -6006,6 +6072,14 @@
       },
       "images": [
         {
+          "file": "c782440f58b02107aa610836bfecabe12ee5163a6b1ef050d037a91aa70589d3.png",
+          "sha256": "c782440f58b02107aa610836bfecabe12ee5163a6b1ef050d037a91aa70589d3",
+          "bytes": 153577,
+          "width": 1241,
+          "height": 405,
+          "alt": "同一组城市的四幅图，依次显示一条巡回、许多候选边、深浅不同的边痕迹和一条闭合巡回。"
+        },
+        {
           "file": "74714cbb00c422eed93d31079e49ada2dea1ef622cb603edd06cfc091d8afbe2.png",
           "sha256": "74714cbb00c422eed93d31079e49ada2dea1ef622cb603edd06cfc091d8afbe2",
           "bytes": 54090,
@@ -6076,8 +6150,19 @@
         "Extract 8 PNG images without recompression; retain pixel dimensions and alt text."
       ],
       "editorial": {
-        "sha256": "8b880ada302a904032b04faff2ea2b1bb822f944933ba901e5b170e0e9b14c1e",
-        "fingerprintSha256": "e988bb7045bf2ddedbd3f23b117daed5c1a3a65fd42e50b003785c789a9d0c17"
+        "sha256": "9eba6db3b01aa87ea0521b724c28df92a69c24e2d1a790e75dc91ded1133d2b5",
+        "fingerprintSha256": "311563d259543cee6b3be32b4f679fe56a04822703169a74f624fa585519550f",
+        "counts": {
+          "h2": 10,
+          "h3": 25,
+          "h4": 4,
+          "math": 201,
+          "svg": 2,
+          "img": 9,
+          "table": 13,
+          "details": 30,
+          "summary": 30
+        }
       }
     }
   ]

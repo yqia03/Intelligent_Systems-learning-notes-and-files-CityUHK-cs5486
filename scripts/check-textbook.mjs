@@ -26,4 +26,12 @@ for (const section of index.sections) {
   assert.equal(all(sourceDocs.get(section.path), n => attr(n, 'id') === section.anchor).length, 1, `missing textbook anchor: ${section.path}#${section.anchor}`);
   assert(section.source_ids.every(id => index.sources[id]), 'invalid evidence reference');
 }
-console.log(`Portable textbook checks passed: ${index.pages.length} pages, ${index.sections.length} sections, ${index.sources.length} source PDFs.`);
+const catalog = await json('materials/catalog.json');
+const archive = all(sourceDocs.get('references.html'), n => attr(n, 'id') === 'course-archive')[0];
+assert(archive, 'portable archive missing');
+const archiveLinks = new Set(all(archive, n => n.tagName === 'a').map(a => decodeURIComponent(attr(a, 'href'))));
+for (const item of catalog.files.filter(f => f.export_relative_path)) {
+  assert(archiveLinks.has('../' + item.path), `export missing from archive: ${item.path}`);
+  assert(index.sources.some(s => s.path === item.path && s.sha256 === item.sha256), `export missing from evidence: ${item.path}`);
+}
+console.log(`Portable textbook checks passed: ${index.pages.length} pages, ${index.sections.length} sections, ${index.sources.length} source documents.`);

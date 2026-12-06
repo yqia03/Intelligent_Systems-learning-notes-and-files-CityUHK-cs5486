@@ -42,7 +42,7 @@ for (const p of await files(path.join(root, 'dist'))) {
   });
 }
 for (const w of source.weeks) {
-  for (const [key, count] of Object.entries(w.baseline.counts)) totals[key] = (totals[key] || 0) + count;
+  for (const [key, count] of Object.entries(w.editorial?.counts || w.baseline.counts)) totals[key] = (totals[key] || 0) + count;
   await check(`Week ${w.id} fidelity`, async () => {
     const imported = await read(`source/weeks/${w.id}.html`);
     assert.equal(sha(imported), w.editorial?.sha256 || w.importedSha256, 'unexpected changes to textbook source');
@@ -54,8 +54,16 @@ for (const w of source.weeks) {
     const published = fingerprint(documents.get(path.join(root, `dist/weeks/${w.id}/index.html`)));
     assert.deepEqual(published,revised,'built lesson differs from revised material');
     assert.equal(published.blocks.source,0,'citation in teaching body');
-    assert.deepEqual(published.math,w.baseline.math,'published equations changed');
-    assert.deepEqual(published.svg,w.baseline.svg,'published figures changed');
+    for (const type of ['math', 'svg']) {
+      if (w.editorial?.counts) {
+        // The new edition adds worked examples. Every verified original must still occur in order.
+        let matched = 0;
+        for (const hash of published[type]) if (hash === w.baseline[type][matched]) matched++;
+        assert.equal(matched, w.baseline[type].length, `original ${type} missing or reordered`);
+      } else {
+        assert.deepEqual(published[type], w.baseline[type], `published ${type} changed`);
+      }
+    }
     if (options.originals) {
       const bytes = await fs.readFile(path.resolve(root, options.originals, w.filename));
       assert.equal(sha(bytes), w.originalSha256, 'original changed since import');

@@ -157,6 +157,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 @media print { .math-inline, .math-inline-scroll, p > math[display="inline"], li > math[display="inline"] { overflow:visible; max-width:none; } }
 </style></head><body><main><header class="book-header"><p class="eyebrow">LEARN · UNDERSTAND · APPLY</p><h1 id="page-title">Week 03 · ADALINE and Backpropagation（ADALINE与反向传播）</h1><p class="book-subtitle">为什么要在连续输出上训练，隐藏层的误差又怎样传回？</p></header><article class="textbook-body"><section>
 <h2 id="roadmap">Learning route（学习路线）</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=100" data-section="roadmap" data-locator="PDF 第 100–138 页">CS5486.pdf，PDF 第 100–138 页</a></p>
 <p class="lead-question">同一个样本，模型给 0.2 或 0.8，最后可能都判成同一类；但这两个分数离目标并不一样远。ADALINE 用阈值前的分数学习。本周再把单元连成多层，用反向传播找出哪条连接影响了误差、该往哪个方向调整。</p>
 <p>用 ADALINE 找出“参数改变多少时，误差会变小”。用多层感知机（MLP）突破单一直线的限制，再用反向传播（BP）算出各层参数对最终损失的影响。最后把三个问题分开：能不能表示、能不能学到、能不能在新数据上用。</p>
 <div class="learning-goals"><strong>学完后，你应能独立完成：</strong><ul><li>区分 ADALINE 的连续输出、分类标签和训练损失，复算一次 LMS 更新。</li><li>解释权重空间分区与 Boolean function 数量之间的关系，并说清计数条件。</li><li>构造三计算单元和带跨层连接的两计算单元 XOR，画出相应决策区域。</li><li>逐项计算小型 MLP 的前向输出、损失、各层梯度、偏置梯度及一次更新。</li><li>区分表示存在性、优化成功与泛化能力，解释 momentum 和过拟合。</li></ul></div>

@@ -157,6 +157,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 @media print { .math-inline, .math-inline-scroll, p > math[display="inline"], li > math[display="inline"] { overflow:visible; max-width:none; } }
 </style></head><body><main><header class="book-header"><p class="eyebrow">LEARN · UNDERSTAND · APPLY</p><h1 id="page-title">Week 02 · M-P Neuron and Perceptron（M-P神经元与感知机）</h1><p class="book-subtitle">一个阈值神经元怎样实现逻辑、纠正错分，为什么做不了 XOR？</p></header><article class="textbook-body"><section>
 <h2 id="route">Learning route（学习路线）</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=51" data-section="route" data-locator="PDF 第 51–99 页">CS5486.pdf，PDF 第 51–99 页</a></p>
 <p>同一个阈值单元能算 AND，却算不出 XOR。先用真值表检查一个单元如何做决定，再练习用错分样本更新权重。最后把输入画成点，就能看出哪些任务无论怎样改参数都做不成。</p>
 <div class="learning-goals"><p>学完后，你应能独立完成以下任务：</p><ul><li>区分 M-P 模型的绝对抑制与一般 TLU 的负权作用，用真值表检查逻辑门。</li><li>从要求列不等式，设计权重和阈值；解释 decoder 与两层 Boolean 构造为何有效。</li><li>把加权阈值判断画成直线或超平面，解释 bias 的符号和作用。</li><li>逐样本执行感知机学习，读懂输入空间中的边界移动与权重空间中的参数移动。</li><li>用几何和代数证明 XOR 不可分，准确陈述感知机收敛定理的前提。</li><li>解释 unipolar/bipolar 编码及 Monte Carlo 表格能够、不能支持的结论。</li></ul></div>
 <p>从 McCulloch–Pitts 神经元学到蒙特卡洛比较。两层逻辑网络用来展示表示能力，连续输出的 ADALINE 和反向传播留到下一章。</p>

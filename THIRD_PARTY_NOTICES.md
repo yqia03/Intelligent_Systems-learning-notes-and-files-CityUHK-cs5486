@@ -22,9 +22,10 @@ MIT License 仅适用于新编写的网站代码（scripts/、web/）、构建�
 - Tutorial 1.pdf、Tutorial 2- M-P neuron.pdf、Perceptron_Adaline.pdf、Tutorial 7 - SVM and LS-SVM_1.pdf：课程辅助材料。
 - TLU.pdf、ASSPM-Lippmann1987.pdf、Nature1986.pdf、CS-Broomhead-Lowe1988.pdf：原教材采用的补充材料及论文。
 - 2026-10-15增量采用的SVR.pdf、SVR-tutorial.pdf（Smola / Schölkopf）、NPL-LS_SVM.pdf（Suykens / Vandewalle，1999）、LS-SVM-load.pdf（Espinoza等，2007）及Adaptive Resonance Theory.pdf：用于第05、06周核验和增补，采用范围见docs/NEW_MATERIALS.md；原PDF按类别收录于 materials/。
+- 2026 年 12 月导出的 CS5486.pdf、Kosko 的 Bidirectional Associative Memories 及 Tutorial 8–11 保留 PDF 或 PPTX 原件。第 12 周的四幅蚁群巡回图截取自新版课件第 340 页。
 - 各周正文列出的原始论文、作者机构页面和官方软件文档：保留原外部链接，不将其内容整体镜像至本站。
 
-2026-11-01 起，原始 PDF、独立 HTML 教材、生成提示词与期中资料按用途收录于 materials/，文件清单见 materials/catalog.json；含本机路径的文件使用脱敏发布副本。收录不改变原文件的著作权与许可。教材中的 28 张 PNG 按内容哈希原样复制，无重新编码；具体文件、SHA-256、尺寸及原有替代文本见 source/manifest.json。每张图片的归属、课件页码和说明继续保留在正文邻近图注及来源段落。
+2026-11-01 起，原始 PDF、独立 HTML 教材、生成提示词与期中资料按用途收录于 materials/，文件清单见 materials/catalog.json；含本机路径的文件使用脱敏发布副本。收录不改变原文件的著作权与许可。原教材中的 28 张 PNG 按内容哈希原样复制，本次另增加一张注明来源的课件局部图；具体文件、SHA-256、尺寸及原有替代文本见 source/manifest.json。每张图片的归属、课件页码和说明继续保留在正文邻近图注及来源段落。
 
 新编写的网站不增添无来源教学结论。原教材中的“教学补充”“经核实的纠正”“资料限制”等标记均予以保留。
 

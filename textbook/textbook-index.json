@@ -33,9 +33,11 @@
     "Week 09: ESN slide 244 gives equations but not a full training experiment; added calculations are teaching examples.",
     "Week 10: The heater figure labels centroid 70 but does not supply sufficiently precise output geometry to reconstruct it uniquely.",
     "Week 10: PDF 265 conflates center-average and mean-of-maxima terminology; methods are distinguished explicitly.",
-    "Week 11: Figures do not provide a complete experiment specification; the worked examples are labeled teaching examples.",
     "Week 12: PDF 323 reports positive fitness but does not define its relationship to PDF 314’s negative minimization function.",
-    "Week 12: PDF 322 says 500 iterations whereas PDF 323 lists 5000; their relation is not established."
+    "Week 12: PDF 322 says 500 iterations whereas PDF 323 lists 5000; their relation is not established.",
+    "Week 07–08: Kosko 论文的两个印刷矩阵与按原模式求外积和的结果有出入，教材分别标出两套计算。连续、自适应及双向稳定结论均保留模型条件。",
+    "Week 10: 新版课件第 305 页的 T–S 后件描述有误，按第 306–307 页校正。风扇案例与课件中标注 70 的加热器是不同的系统。",
+    "Week 11: Tutorial 11 的位串、行走器及变异是给定的教学示例；天线和排程材料没有给出可重跑的实验输入。"
   ],
   "sources": [
     {
@@ -101,121 +103,99 @@
     {
       "path": "materials/papers/SVR.pdf",
       "sha256": "927bb29c0c306eba333d94378ed57c47670ddaf54c915cbed5f1308e4765ce63"
+    },
+    {
+      "path": "materials/papers/Bidirectional_associative_memories.pdf",
+      "sha256": "3b713f0855414c4dd96612dbbf31e3c6f8a34974863072474794e6dc2ff34a38"
+    },
+    {
+      "path": "materials/lectures/CS5486.pdf",
+      "sha256": "0787903eb1940759156e0f79877ccde53fe74a6c9efdd8768788d5d992bf9af6"
+    },
+    {
+      "path": "materials/tutorials/Tutorial 10 Fuzzy Systems.pdf",
+      "sha256": "a62abc631341f2bc772942b9c0304e11dcc1616b8a2a64c4352978587101a31a"
+    },
+    {
+      "path": "materials/tutorials/Tutorial 9 BAM.pdf",
+      "sha256": "e6866c64d292e1e4975d72905f97aaddbeeed2e7c9f1cc1065ba38ffef3e6e3e"
+    },
+    {
+      "path": "materials/tutorials/Tutorial11_Evolutionary_Computation.pptx",
+      "sha256": "c0ccc35376746e8ddc5d1e86c9cad3fdb4be30311276a32b6f686d5df1fa0c83"
+    },
+    {
+      "path": "materials/tutorials/Tutorial8_Hopfield_Networks.pptx",
+      "sha256": "780408af7fd643800ba09150f193afc98a7c9a92c7290b845f5c0559f6f89dff"
     }
   ],
   "pages": [
     {
       "path": "chapters/week01.html",
-      "sha256": "cbfe803c7aab88c76f0b6451b49c22f2d2f0271615f56eedef0f0ae3a2c7d0ae"
+      "sha256": "d8cfa0c77b0c86fa0d7a06f46ad039f8489c1d7b4c27a979311d8c642582c5cd"
     },
     {
       "path": "chapters/week02.html",
-      "sha256": "a134809dce77eb6153d802ac8a0e6851fc02433ff1958e5ecf8e25b9002cc5ab"
+      "sha256": "c2a8f407e46d981acaf80b98be7e4bd9a14f17d8f5cf7a2b0754a726164c28ba"
     },
     {
       "path": "chapters/week03.html",
-      "sha256": "07e6d726f048bd6f962df96d55f6eb9015420049b7004822673f0984928b68f2"
+      "sha256": "c4c508f76176a28ea21638b306842ac30e19ef385712e20f57978d680cc8e7fa"
     },
     {
       "path": "chapters/week04.html",
-      "sha256": "962bce78ccc3cfec3435791ee62287b1a90a3e1c46d864d7c0346767d5755493"
+      "sha256": "f0e1fc2c6d220d73c0d958305f7fc8d98b87aedd02a04e4588d8873b1d9d5eab"
     },
     {
       "path": "chapters/week05.html",
-      "sha256": "20e6d2ee36832e8f2c584662895ae14d2ca172e70125010260d428f80bf07447"
+      "sha256": "9b9b0247afc0caf218f61057d518af110ace80ad845c0dc392857d68247f9619"
     },
     {
       "path": "chapters/week06.html",
-      "sha256": "a6560285d013557a6a309a2edfaea38613065aee2e246d915d3d0c89997b84a3"
+      "sha256": "01c5a530811ad42747b74c9c59cd03611b9be3b8961a2eb6db6bdb1a17d90215"
     },
     {
       "path": "chapters/week07.html",
-      "sha256": "ea19581a897255c093ad0cf7c12dc2367fcdcf715eae5bd56b807dd432229c86"
+      "sha256": "156024289c634b48d349aeaa8d7dd87f932b56d187b35bc2afc48c134cfc8215"
     },
     {
       "path": "chapters/week08.html",
-      "sha256": "6be79a20516cfb9c306b892a6040d6dbc9efe65c1c864e3a17d8cd45b9e829e3"
+      "sha256": "f3f37afe4c6829e33d5dda05ffbb59b1b7bb4f885765acd799a3034cee5deec4"
     },
     {
       "path": "chapters/week09.html",
-      "sha256": "97f1ea5fa4bde19a23db867eb6c8d29376f21914ece44bef9101c3eba842f595"
+      "sha256": "99e5e60bf3518b37e8ff1f6d4eafdf3d8118008f093e4f2e33acdd3f9fa99b29"
     },
     {
       "path": "chapters/week10.html",
-      "sha256": "1398f62dd7f9aa6691f977bfd39a9227fe751fb1d3530177b46f3ac601a830b0"
+      "sha256": "516bb7141b4a960ababc868db59965ed238abe68ebe38a9c7aab0607e65041f1"
     },
     {
       "path": "chapters/week11.html",
-      "sha256": "55fadac4c047d2dce48eafed7c63020691c189d2e60a48feb9a64c377d5236aa"
+      "sha256": "d19fc556700c19c5a0c5c746040e99ef9b6942fdff8978cc3ae800935f0df7fc"
     },
     {
       "path": "chapters/week12.html",
-      "sha256": "436643a052ac327a3942c1b29b753c4f714aaf57b78302a400524717ee98f631"
+      "sha256": "0a399a8605774cf483347d60ef4c4cbcdb15d561a9116ff6c1528871b263f792"
     },
     {
       "path": "index.html",
-      "sha256": "047322b356f1729e44ac6bd7795c7aa3ae287d13e64199d7191f217e3071edfe"
+      "sha256": "6cb14bb3b728c7cbee5e7b282d2314ac6e327883fcecc36dca2203a07d9c6bdd"
     },
     {
       "path": "references.html",
-      "sha256": "8c6bab8ee5859745f89bc6e127383ca913ab1171e383385966805a8e363cd9fb"
+      "sha256": "69c7b08b1e28008b07e286be993b25027f6929df3c8f1f046c177f4f3789667c"
     }
   ],
   "sections": [
-    {
-      "path": "index.html",
-      "anchor": "reading-route",
-      "title": "Learning route（阅读路线）",
-      "aliases": [],
-      "source_ids": [
-        4
-      ]
-    },
-    {
-      "path": "index.html",
-      "anchor": "reading-conventions",
-      "title": "Reading conventions（阅读约定）",
-      "aliases": [],
-      "source_ids": []
-    },
-    {
-      "path": "index.html",
-      "anchor": "source-coverage",
-      "title": "References（参考资料）",
-      "aliases": [],
-      "source_ids": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15
-      ]
-    },
-    {
-      "path": "index.html",
-      "anchor": "material-limits",
-      "title": "Material limitations（资料限制）",
-      "aliases": [],
-      "source_ids": []
-    },
     {
       "path": "chapters/week01.html",
       "anchor": "start",
       "title": "Learning route（学习路线）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -765,7 +745,8 @@
       "title": "Learning route（学习路线）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -1245,7 +1226,8 @@
       "aliases": [],
       "source_ids": [
         1,
-        0
+        0,
+        17
       ]
     },
     {
@@ -1688,7 +1670,8 @@
       "aliases": [],
       "source_ids": [
         1,
-        0
+        0,
+        17
       ]
     },
     {
@@ -2044,7 +2027,8 @@
       "aliases": [],
       "source_ids": [
         1,
-        10
+        10,
+        17
       ]
     },
     {
@@ -2469,7 +2453,8 @@
         10,
         3,
         6,
-        8
+        8,
+        4
       ]
     },
     {
@@ -2548,7 +2533,8 @@
       "aliases": [],
       "source_ids": [
         1,
-        2
+        2,
+        17
       ]
     },
     {
@@ -2559,6 +2545,15 @@
       "source_ids": [
         1,
         2
+      ]
+    },
+    {
+      "path": "chapters/week06.html",
+      "anchor": "maxnet-relu-gap",
+      "title": "ReLU and lateral inhibition（截断与竞争差距）",
+      "aliases": [],
+      "source_ids": [
+        17
       ]
     },
     {
@@ -2577,7 +2572,8 @@
       "title": "kWTA（k 个获胜者竞争） · 3",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -2615,7 +2611,8 @@
       "source_ids": [
         1,
         11,
-        2
+        2,
+        17
       ]
     },
     {
@@ -2685,7 +2682,8 @@
       "aliases": [],
       "source_ids": [
         1,
-        2
+        2,
+        17
       ]
     },
     {
@@ -2847,7 +2845,8 @@
       "source_ids": [
         1,
         8,
-        6
+        6,
+        17
       ]
     },
     {
@@ -2917,6 +2916,15 @@
     },
     {
       "path": "chapters/week07.html",
+      "anchor": "lyapunov-stability-test",
+      "title": "Lyapunov stability theory（如何区分稳定与渐近稳定）",
+      "aliases": [],
+      "source_ids": [
+        17
+      ]
+    },
+    {
+      "path": "chapters/week07.html",
       "anchor": "synchronous-cycle",
       "title": "Synchronous two-cycle（同步二周期）反例 · 3.4",
       "aliases": [],
@@ -2978,7 +2986,8 @@
       "aliases": [],
       "source_ids": [
         1,
-        2
+        2,
+        17
       ]
     },
     {
@@ -3016,6 +3025,34 @@
       "aliases": [],
       "source_ids": [
         1
+      ]
+    },
+    {
+      "path": "chapters/week07.html",
+      "anchor": "tutorial-hopfield-edges",
+      "title": "Energy per connection（沿连线核对一次纠错）",
+      "aliases": [
+        "Tutorial 8",
+        "Hopfield Networks",
+        "connection score",
+        "连线能量"
+      ],
+      "source_ids": [
+        21
+      ]
+    },
+    {
+      "path": "chapters/week07.html",
+      "anchor": "tutorial-hopfield-applications",
+      "title": "Applications of associative recall（从像素恢复到内容检索）",
+      "aliases": [
+        "pattern recovery",
+        "route planning",
+        "attention",
+        "现代 Hopfield 网络"
+      ],
+      "source_ids": [
+        21
       ]
     },
     {
@@ -3092,7 +3129,8 @@
       "title": "Bidirectional Associative Memory（双向联想记忆） · 8",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -3142,6 +3180,64 @@
     },
     {
       "path": "chapters/week07.html",
+      "anchor": "tutorial-bam-noisy",
+      "title": "Bidirectional recall with a noisy cue（从三个输入位修复一对记忆）",
+      "aliases": [
+        "Tutorial 9 BAM",
+        "forward recall",
+        "backward recall",
+        "带噪双向回忆"
+      ],
+      "source_ids": [
+        19
+      ]
+    },
+    {
+      "path": "chapters/week07.html",
+      "anchor": "kosko-bidirectional-stability",
+      "title": "Bidirectional stability（为什么矩形权重也能保证双向稳定）",
+      "aliases": [
+        "Kosko",
+        "bidirectional stability",
+        "subset asynchrony",
+        "子集异步"
+      ],
+      "source_ids": [
+        16
+      ]
+    },
+    {
+      "path": "chapters/week07.html",
+      "anchor": "kosko-bipolar-coding",
+      "title": "Bipolar coding and crosstalk（哪些线索会增强或抵消一条关联）",
+      "aliases": [
+        "BAM encoding",
+        "bipolar complement",
+        "binary versus bipolar coding",
+        "双极编码",
+        "串扰系数"
+      ],
+      "source_ids": [
+        16
+      ]
+    },
+    {
+      "path": "chapters/week07.html",
+      "anchor": "kosko-temporal-memory",
+      "title": "Temporal associative memory（把配对连成可正放和倒放的序列）",
+      "aliases": [
+        "TAM",
+        "Temporal Associative Memories",
+        "limit cycle",
+        "outstar avalanche",
+        "时序联想记忆"
+      ],
+      "source_ids": [
+        16
+      ]
+    },
+    {
+      "path": "chapters/week07.html",
       "anchor": "practice",
       "title": "Practice（综合练习） · 9",
       "aliases": [],
@@ -3169,7 +3265,8 @@
       "title": "Learning route（学习路线）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -3280,6 +3377,21 @@
       "aliases": [],
       "source_ids": [
         1
+      ]
+    },
+    {
+      "path": "chapters/week08.html",
+      "anchor": "kosko-continuous-adaptive-bam",
+      "title": "Continuous and adaptive BAM（连续状态与可学习的联想权重）",
+      "aliases": [
+        "continuous BAM",
+        "adaptive BAM",
+        "signal Hebb law",
+        "连续双向联想记忆",
+        "自适应 BAM"
+      ],
+      "source_ids": [
+        16
       ]
     },
     {
@@ -3578,6 +3690,15 @@
     },
     {
       "path": "chapters/week09.html",
+      "anchor": "cooling-acceptance-curves",
+      "title": "Metropolis vs. Logistic（固定能量差来看降温）",
+      "aliases": [],
+      "source_ids": [
+        17
+      ]
+    },
+    {
+      "path": "chapters/week09.html",
       "anchor": "tangent",
       "title": "Tangent（切线）：课件中的 T 和 2T 从哪里来",
       "aliases": [],
@@ -3609,7 +3730,8 @@
       "title": "Boltzmann machine and mean field（玻尔兹曼机与均值场）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -3654,7 +3776,8 @@
       "title": "Echo State Network（回声状态网络）与时序建模",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -3808,7 +3931,8 @@
       "title": "Fuzzy sets（模糊集）与隶属度",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -3826,7 +3950,8 @@
       "title": "Fuzziness and randomness（模糊性与随机性）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -3835,7 +3960,8 @@
       "title": "Membership function and crisp set（隶属函数与清晰集）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -3844,7 +3970,8 @@
       "title": "Triangular and trapezoidal membership functions（三角形与梯形隶属函数）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -3853,7 +3980,8 @@
       "title": "Fuzzy set notation（模糊集记号）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -3880,7 +4008,8 @@
       "title": "Support, kernel and height（支撑集、核与高度）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -3898,7 +4027,8 @@
       "title": "α-cut（α 截集）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -3925,7 +4055,8 @@
       "title": "Union, intersection and complement（并、交与补）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -3952,7 +4083,8 @@
       "title": "Fuzzy entropy（模糊熵）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -4024,7 +4156,8 @@
       "title": "Fuzzification（模糊化）与知识库",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -4042,7 +4175,8 @@
       "title": "Clipping and aggregation（截断与聚合）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -4060,7 +4194,8 @@
       "title": "Centroid（质心法）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -4069,7 +4204,8 @@
       "title": "Center-average and mean-of-maxima（中心平均法与最大值均值法）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        18
       ]
     },
     {
@@ -4119,11 +4255,66 @@
     },
     {
       "path": "chapters/week10.html",
+      "anchor": "takagi-sugeno-heater",
+      "title": "TS-Fuzzy Systems（Takagi–Sugeno 后件与加热器控制）",
+      "aliases": [],
+      "source_ids": [
+        17
+      ]
+    },
+    {
+      "path": "chapters/week10.html",
+      "anchor": "tutorial-fan",
+      "title": "Fuzzy Control and Fuzzy Systems（用温度控制风扇）",
+      "aliases": [],
+      "source_ids": [
+        18
+      ]
+    },
+    {
+      "path": "chapters/week10.html",
+      "anchor": "tutorial-warm-cut",
+      "title": "Alpha-cut and Fuzzy Operations（在温度曲线上截取和运算）",
+      "aliases": [],
+      "source_ids": [
+        18
+      ]
+    },
+    {
+      "path": "chapters/week10.html",
+      "anchor": "tutorial-fan-centroid",
+      "title": "Center Average and Centroid（同一组规则为什么给出两种风速）",
+      "aliases": [
+        "质心",
+        "面积质心",
+        "中心平均",
+        "风扇"
+      ],
+      "source_ids": [
+        18
+      ]
+    },
+    {
+      "path": "chapters/week10.html",
+      "anchor": "tutorial-fuzzy-clustering",
+      "title": "Fuzzy Clustering（一个数据点可以怎样归入多个簇）",
+      "aliases": [
+        "FCM",
+        "Fuzzy C-Means",
+        "模糊 C 均值"
+      ],
+      "source_ids": [
+        18
+      ]
+    },
+    {
+      "path": "chapters/week10.html",
       "anchor": "type2",
       "title": "Type-2 fuzzy system（二型模糊系统）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -4222,7 +4413,8 @@
       "title": "Evolutionary computation（进化计算）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -4231,7 +4423,9 @@
       "title": "Population（种群）与 Natural selection（自然选择）的启发",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17,
+        20
       ]
     },
     {
@@ -4249,7 +4443,8 @@
       "title": "Genetic algorithm（遗传算法）：先评价，再产生变化",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        20
       ]
     },
     {
@@ -4267,7 +4462,8 @@
       "title": "Genotype（基因型）与 Phenotype（表现型）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        20
       ]
     },
     {
@@ -4276,7 +4472,8 @@
       "title": "Objective function（目标函数）与 Fitness function（适应度函数）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        20
       ]
     },
     {
@@ -4285,7 +4482,8 @@
       "title": "Feasibility（可行性）与 Penalty（惩罚）：评分不能改变规则",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        20
       ]
     },
     {
@@ -4312,7 +4510,8 @@
       "title": "Crossover（交叉）：在相同位置交换片段",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        20
       ]
     },
     {
@@ -4321,7 +4520,8 @@
       "title": "Mutation（变异）：改变位值，而不是只重新拼接",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        20
       ]
     },
     {
@@ -4357,7 +4557,8 @@
       "title": "GA flow（完整流程）：循环何时结束，最好解放在哪里",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        20
       ]
     },
     {
@@ -4366,7 +4567,8 @@
       "title": "Elitism（精英保留）与 Diversity（多样性）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        20
       ]
     },
     {
@@ -4429,7 +4631,8 @@
       "title": "Encoder-decoder design（编码器—解码器设计）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -4481,6 +4684,70 @@
     },
     {
       "path": "chapters/week11.html",
+      "anchor": "tutorial-evolution",
+      "title": "Evolutionary Computation（从行走设计到可执行的搜索）",
+      "aliases": [],
+      "source_ids": [
+        20
+      ]
+    },
+    {
+      "path": "chapters/week11.html",
+      "anchor": "tutorial-tournament",
+      "title": "Tournament Selection（用四场锦标赛填满父代名额）",
+      "aliases": [
+        "tournament selection",
+        "锦标赛选择"
+      ],
+      "source_ids": [
+        20
+      ]
+    },
+    {
+      "path": "chapters/week11.html",
+      "anchor": "tutorial-six-bit",
+      "title": "Crossover, Mutation and Replacement（复算一代六位串）",
+      "aliases": [],
+      "source_ids": [
+        20
+      ]
+    },
+    {
+      "path": "chapters/week11.html",
+      "anchor": "tutorial-search-settings",
+      "title": "Stopping, Diversity and Search Settings（什么时候停，哪些变化仍有机会）",
+      "aliases": [],
+      "source_ids": [
+        20
+      ]
+    },
+    {
+      "path": "chapters/week11.html",
+      "anchor": "tutorial-representation",
+      "title": "Representations and Applications（从特征选择到作业排序）",
+      "aliases": [
+        "job scheduling",
+        "特征选择",
+        "排程"
+      ],
+      "source_ids": [
+        20
+      ]
+    },
+    {
+      "path": "chapters/week11.html",
+      "anchor": "tutorial-four-bit",
+      "title": "Practice: Fitness and Selection（四位串的完整自测）",
+      "aliases": [
+        "four-bit fitness",
+        "四位串"
+      ],
+      "source_ids": [
+        20
+      ]
+    },
+    {
+      "path": "chapters/week11.html",
       "anchor": "practice",
       "title": "Practice（综合练习）",
       "aliases": [],
@@ -4521,7 +4788,16 @@
       "title": "References（参考资料）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        5,
+        8,
+        2,
+        4,
+        3,
+        6,
+        9,
+        7,
+        10
       ]
     },
     {
@@ -4584,7 +4860,8 @@
       "title": "Swarm intelligence（群体智能）",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -4594,6 +4871,22 @@
       "aliases": [],
       "source_ids": [
         1
+      ]
+    },
+    {
+      "path": "chapters/week12.html",
+      "anchor": "ant-colony-tsp",
+      "title": "Ant Colony Optimization for TSP（用蚁群优化构造巡回路线）",
+      "aliases": [
+        "ACO",
+        "Ant Colony Optimization",
+        "pheromone",
+        "蚁群优化",
+        "信息素",
+        "旅行商问题"
+      ],
+      "source_ids": [
+        17
       ]
     },
     {
@@ -4624,7 +4917,8 @@
         "粒子群优化"
       ],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -4714,7 +5008,8 @@
       "title": "Schwefel’s function（Schwefel 函数）示例",
       "aliases": [],
       "source_ids": [
-        1
+        1,
+        17
       ]
     },
     {
@@ -4835,6 +5130,53 @@
       ]
     },
     {
+      "path": "index.html",
+      "anchor": "reading-route",
+      "title": "Learning route（阅读路线）",
+      "aliases": [],
+      "source_ids": [
+        4
+      ]
+    },
+    {
+      "path": "index.html",
+      "anchor": "reading-conventions",
+      "title": "Reading conventions（阅读约定）",
+      "aliases": [],
+      "source_ids": []
+    },
+    {
+      "path": "index.html",
+      "anchor": "source-coverage",
+      "title": "References（参考资料）",
+      "aliases": [],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "path": "index.html",
+      "anchor": "material-limits",
+      "title": "Material limitations（资料限制）",
+      "aliases": [],
+      "source_ids": []
+    },
+    {
       "path": "references.html",
       "anchor": "references-title",
       "title": "References（参考资料）",
@@ -4842,6 +5184,34 @@
         "参考资料"
       ],
       "source_ids": []
+    },
+    {
+      "path": "references.html",
+      "anchor": "course-archive",
+      "title": "课程材料归档",
+      "aliases": [],
+      "source_ids": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
     }
   ]
 }

@@ -157,6 +157,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 @media print { .math-inline, .math-inline-scroll, p > math[display="inline"], li > math[display="inline"] { overflow:visible; max-width:none; } }
 </style></head><body><main><header class="book-header"><p class="eyebrow">LEARN · UNDERSTAND · APPLY</p><h1 id="page-title">Week 05 · Support Vector Machines and Regression（支持向量机与回归）</h1><p class="book-subtitle">允许误差、改用核及平方损失后，问题与求解方式怎样变化？</p></header><article class="textbook-body"><section>
 <h2 id="start">Learning route（学习路线）</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=166" data-section="start" data-locator="PDF 第 166–187 页">CS5486.pdf，PDF 第 166–187 页</a></p>
 <p>分对一个点还不够，它也可能离边界太近。先用软间隔 SVM 给这种情况计费，再用核函数处理弯曲边界。若任务改成预测明天的用电量，答案是数值而非类别：SVR 放过小误差，LS-SVM 则把每个误差都计入平方损失。</p>
 <div class="learning-goals"><strong>完成后，你应能：</strong><ul><li>由一个样本的带符号得分算出最小松弛量，解释 C 怎样改变取舍，并用 KKT 判断支持向量类型。</li><li>把二次多项式核展开成显式特征，核对内积；用 Gram matrix 判断核的必要条件，解释 RBF 核宽度。</li><li>画出 ε 管道，写出上下两类误差约束，理解 SVR 的两个乘子为什么相减。</li><li>从 LS-SVM 回归的 Lagrangian 推导线性系统，手算一个完整解，并核对预测和残差。</li><li>读懂 MATLAB 分类、SVR 与 LS-SVM 示例；把标准化、参数选择和性能评估放到正确的数据划分内。</li></ul></div>
 <p>这一章用同一套“预测、误差、惩罚”来对照分类和回归，最后读短时预测实例。MAXNET 和 ART 留到下一章，Hopfield 在之后讲。</p>

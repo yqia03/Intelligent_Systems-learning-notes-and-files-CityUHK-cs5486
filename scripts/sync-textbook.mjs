@@ -1,7 +1,7 @@
 import { root, json, sha, fs, path } from './lib.mjs';
 
 // The source is the course textbook beside the repository. The index is the
-// inventory and integrity record; PDFs are mapped to already-catalogued copies.
+// inventory and integrity record; source documents are mapped to already-catalogued copies.
 const source = await fs.realpath(path.join(root, '../textbook'));
 async function input(relative) {
   const target = path.resolve(source, relative);
@@ -12,18 +12,19 @@ const index = JSON.parse(await input('textbook-index.json'));
 if (index.schema_version !== 1 || index.generated_by !== 'learning-notes' || index.entry !== 'index.html' || !Array.isArray(index.pages) || !Array.isArray(index.sources)) throw new Error('Invalid textbook index');
 const catalog = await json('materials/catalog.json');
 function materialFor(sourcePath) {
-  let matches = catalog.files.filter(f => f.source_relative_path === sourcePath && f.path.toLowerCase().endsWith('.pdf'));
-  if (!matches.length) matches = catalog.files.filter(f => path.posix.basename(f.source_relative_path) === path.posix.basename(sourcePath) && f.path.toLowerCase().endsWith('.pdf'));
+  let matches = catalog.files.filter(f => [f.source_relative_path, f.path, f.export_relative_path].includes(sourcePath) && /\.(pdf|pptx)$/i.test(f.path));
+  if (!matches.length) matches = catalog.files.filter(f => path.posix.basename(f.source_relative_path) === path.posix.basename(sourcePath) && /\.(pdf|pptx)$/i.test(f.path));
   if (matches.length !== 1) throw new Error(`Cannot uniquely map textbook source: ${sourcePath}`);
   return matches[0];
 }
 for (const item of index.sources) {
   const material = materialFor(item.path);
-  if (sha(await fs.readFile(path.join(root, material.path))) !== item.sha256) throw new Error(`Source PDF hash mismatch: ${item.path}`);
+  if (sha(await fs.readFile(path.join(root, material.path))) !== item.sha256) throw new Error(`Source document hash mismatch: ${item.path}`);
   item.path = material.path;
 }
 index.scope_root = '..';
 const pageNames = ['index.html', ...Array.from({length: 12}, (_, i) => `chapters/week${String(i + 1).padStart(2, '0')}.html`)];
+if (index.pages.some(p => p.path === 'references.html')) pageNames.push('references.html');
 if (index.pages.length !== pageNames.length || pageNames.some(p => index.pages.filter(x => x.path === p).length !== 1)) throw new Error('Unexpected textbook page inventory');
 const encodePath = p => p.split('/').map(encodeURIComponent).join('/');
 function rebase(value, current, destination, mapPdf) {
@@ -33,9 +34,9 @@ function rebase(value, current, destination, mapPdf) {
   if (value.split('#').length > 2) throw new Error(`Unexpected URL fragment: ${value}`);
   const decoded = decodeURIComponent(urlPath);
   let target;
-  if (mapPdf && /\.pdf$/i.test(decoded)) {
+  if (mapPdf && /\.(pdf|pptx)$/i.test(decoded)) {
     const sourcePath = path.posix.normalize(path.posix.join('textbook', path.posix.dirname(current), decoded));
-    if (sourcePath.startsWith('../') || sourcePath.startsWith('textbook/')) throw new Error(`Unexpected PDF path: ${value}`);
+    if (sourcePath.startsWith('../')) throw new Error(`Unexpected PDF path: ${value}`);
     target = materialFor(sourcePath).path;
   } else {
     target = path.posix.normalize(path.posix.join('textbook', path.posix.dirname(current), decoded));
@@ -84,4 +85,4 @@ for (const page of index.pages) {
 }
 await fs.writeFile(path.join(root, 'textbook/textbook-index.json'), JSON.stringify(index, null, 2) + '\n');
 await fs.writeFile(path.join(root, 'materials/catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
-console.log(`Synchronized ${index.pages.length} pages, ${index.sources.length} source PDFs, and 12 compatibility copies.`);
+console.log(`Synchronized ${index.pages.length} pages, ${index.sources.length} source documents, and 12 compatibility copies.`);

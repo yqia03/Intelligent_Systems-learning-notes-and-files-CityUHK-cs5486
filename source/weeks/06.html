@@ -205,6 +205,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 <section>
 <h2 id="maxnet">MAXNET（最大值竞争网络） · 2</h2>
 <h3 id="maxnet-connections">Winner-take-all（胜者全得）与 Lateral inhibition（侧向抑制） · 2.1</h3>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=188" data-section="maxnet-connections" data-locator="PDF 第 188–190 页">CS5486.pdf，PDF 第 188–190 页</a></p>
 <div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：竞争选择是本周主线，也是 ART1 输出层选择候选类别的基础。</span></div>
 <p class="lead-question">三个候选的分数是 0.8、0.5、0.3。先把每个分数放到一个神经元里，再让它们互相抑制：谁先归零，谁最后留下？</p>
 <p><strong>Winner-take-all（胜者全得，WTA）</strong>要保留最大输入对应的单元，压低其他单元。MAXNET 是实现这个操作的递归子网络。每个单元把自己的活动反馈给自己，同时向其他单元发送抑制。强者对别人造成的抑制大，别人对它造成的总抑制相对较小，差距因反复竞争逐渐扩大。</p>
@@ -232,6 +233,12 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 <p>这是教学补充的代数解释：大家都减去相同的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mi>S</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>，较大的那一方保留较大值，而差距乘上 1+w。截断后，小者可能直接归零。它说明竞争机制，但不冒充课件未列出的完整收敛证明。</p>
 <p class="source">更新规则：ASSPM-Lippmann1987.pdf，实际第6页 Box 2；课件实际第164–165页给出结构。所有例题数字及差分展开为教学补充，表内值已复算。</p>
 <p class="memory-cue"><strong>记忆线索：</strong>自连接保留自身，负侧向连接让竞争者互相抑制。</p><div class="checkpoint"><p><strong>理解检查：</strong>两个非负输入并列最大且采用完全对称的同步更新，能否保证出现唯一赢家？</p><details><summary>查看解析</summary><p class="answer">不能；对称初始状态和相同更新规则会保持并列，须另定平局处理。</p></details></div>
+<h3 id="maxnet-relu-gap">ReLU and lateral inhibition（截断与竞争差距）</h3>
+<div class="importance"><span class="rating">★★★★☆ · 4/5 重要方法</span><span>比较两个活动值的差，可以解释同步更新怎样选出最大输入的位置。</span></div>
+<p>把非负输入分数当作各单元的初始活动。一次更新先保留本单元的旧值，扣去其他单元旧值总和的 <i>w</i> 倍，再用 ReLU 把负数截为零。这里的负权重连在不同单元之间。已经降到零的单元，下一轮只会收到非正的净输入，因此会继续保持零。</p>
+<div class="worked-example"><strong class="callout-title">教学示例 · 两位竞争者的差距为什么扩大？</strong><p>初值为 (0.8, 0.5)，取 <i>w</i> = 0.2，小于两个单元的上限 1/2。一次同步更新得到 (0.8 − 0.2 × 0.5, 0.5 − 0.2 × 0.8) = (0.70, 0.34)。较强者少扣了 0.06，原来 0.30 的差距变成 0.36。在两者都尚未被截断的任一轮，更强者给对手的抑制总比对手给它的多，差距会放大为原来的 1 + <i>w</i> 倍。若还有第三个单元，它对这两者施加相同的抑制，作差时抵消。</p></div>
+<p class="memory-cue">正值竞争时差距扩大。并列时差距为零，对称连接会保留平局；用赢家的编号回到输入中，才能读出原始分数。</p>
+<p class="source">课程讲义 <a href="../../materials/lectures/CS5486.pdf#page=188" data-locator="第 188–190 页">CS5486.pdf，第 188–190 页</a>。第 189 页第二、三条对照首条及同步更新式阅读，自连接取 +1，侧向抑制连接取 −<i>w</i>。数字为教学示例。</p>
 <h3 id="maxnet-limits">Ties and output interpretation（并列、最大值与最大位置：停止前要看清输出） · 2.3</h3>
 <div class="importance"><span class="rating">重要性：★★★★☆ · 4/5 重要方法</span><span>理由：不处理并列与输出幅值，会把一个选择器误用为精确最大值计算器。</span></div>
 <p>如果最大评分并列，完全对称的网络没有理由偏向其中某一个。例如 m=2、w=0.2，初始活动为 (1,1)，下一轮是 (0.8,0.8)，再下一轮是 (0.64,0.64)。理想精度下二者一直相等且为正，逐渐趋近零，却不会自动留下一个赢家。全零输入也没有正赢家。应用需要唯一输出时，应明确另加确定性的并列规则或微小扰动，并承认这是附加选择机制。</p>
@@ -246,6 +253,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="kwta">kWTA（k 个获胜者竞争） · 3</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=191" data-section="kwta" data-locator="PDF 第 191–194 页">CS5486.pdf，PDF 第 191–194 页</a></p>
 <h3 id="kwta-model">Threshold state（阈值状态）与动态方程 · 3.1</h3>
 <div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：用一个状态控制获胜数量，是理解第166页方程、稳定性和仿真图的共同入口。</span></div>
 <p>设有 n 个在本次选择期间保持不变的实数评分 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>𝐮</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mi>n</mi></msub><msup><mo stretchy="false">)</mo><mi>T</mi></msup></mrow></math>，需要留下其中最大的 k 个，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>n</mi></mrow></math>。kWTA 的输出 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></math> 表示第 i 项是否获胜：理想的非边界输出为 1 或 0。<strong>本节 x 是输出开关；到 ART1/SOM 章节，x 会重新表示数据输入。</strong></p>
@@ -290,6 +298,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="art">ART1（自适应共振理论第一类模型） · 4</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=195" data-section="art" data-locator="PDF 第 195–202 页">CS5486.pdf，PDF 第 195–202 页</a></p>
 <h3 id="art-structure">ART1 architecture（ART1 的双向结构与增量聚类问题） · 4.1</h3>
 <div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：这是 ART1 相比单纯 WTA 增加的核心能力：新样本不必被迫塞进最相近但不合适的类别。</span></div>
 <p>设系统只见过 C，却突然收到 F。即使所有已有类别都不像 F，单纯选最大相似度也会选出一个“相对最像”的旧类。ART1 先提出候选，再检查其是否达到要求：通过则学习，失败则继续找，必要时使用一个尚未分配的类别单元。这使它适合不知道最终类别数的二值数据流。</p>
@@ -402,6 +411,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="som">SOM（自组织映射） · 5</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=264" data-section="som" data-locator="PDF 第 264–271 页">CS5486.pdf，PDF 第 264–271 页</a></p>
 <h3 id="som-spaces">Input space（输入空间）与 Map space（地图空间） · 5.1</h3>
 <div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：分清两个空间，才能理解高维输入如何对应二维地图，以及邻域到底在哪里定义。</span></div>
 <p>想象要把很多种声音放在一个平面上，使相似声音落在相邻位置。声音可能用几十维特征描述，而展示界面只能是二维。SOM 的做法是先摆好一张固定网格，每个格点保存一个与输入同维度的原型，然后用数据把这些原型训练出来。训练时没有人告诉某个输入应落在哪个格点。</p>

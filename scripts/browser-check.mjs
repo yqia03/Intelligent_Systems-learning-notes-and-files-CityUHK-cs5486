@@ -7,12 +7,18 @@ const options = args();
 const manifest = await json('source/manifest.json');
 const homeStats = {
   weeks: manifest.weeks.length,
-  chapters: manifest.weeks.reduce((sum, w) => sum + w.baseline.counts.h2, 0),
-  answers: manifest.weeks.reduce((sum, w) => sum + w.baseline.counts.details, 0)
+  chapters: manifest.weeks.reduce((sum, w) => sum + (w.editorial?.counts || w.baseline.counts).h2, 0),
+  answers: manifest.weeks.reduce((sum, w) => sum + (w.editorial?.counts || w.baseline.counts).details, 0)
 };
 const updatedChapters = {
   '05': ['svr-bias-bounds', 'svr-kernel-example', 'svr-reading-bridge', 'ls-classification-system', 'ls-classification-example', 'load-narx', 'load-fixed-size', 'load-mape'],
-  '06': ['art-stability', 'art-five-bit', 'art-comparison-limits']
+  '06': ['art-stability', 'art-five-bit', 'art-comparison-limits', 'maxnet-relu-gap'],
+  '07': ['tutorial-bam-noisy', 'kosko-temporal-memory'],
+  '08': ['kosko-continuous-adaptive-bam'],
+  '09': ['cooling-acceptance-curves'],
+  '10': ['takagi-sugeno-heater', 'tutorial-fan-centroid'],
+  '11': ['tutorial-tournament', 'tutorial-four-bit'],
+  '12': ['ant-colony-tsp']
 };
 const legacyAnchors = {
   '05': ['svr', 'epsilon', 'svr-primal', 'svr-dual', 'kernels', 'ls-sparsity', 'spiral', 'load'],
@@ -76,7 +82,8 @@ try {
         mathHasLayout: [...document.querySelectorAll('.textbook-body .math-display math')].some(m => m.getBoundingClientRect().height > 10),
         badOverflow: [...document.querySelectorAll('.textbook-body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 2 && !e.closest('.table-wrap,.math-display,figure,pre,.math-inline,.math-inline-scroll,math')).slice(0, 5).map(e => ({ tag:e.tagName, class:e.className, text:e.textContent.slice(0,70) }))
       }));
-      assert.equal(metrics.math, week.baseline.counts.math); assert.equal(metrics.svg, week.baseline.counts.svg); assert.equal(metrics.details, week.baseline.counts.details);
+      const counts = week.editorial?.counts || week.baseline.counts;
+      assert.equal(metrics.math, counts.math); assert.equal(metrics.svg, counts.svg); assert.equal(metrics.details, counts.details);
       assert.equal(metrics.missingImages, 0); assert(metrics.mathHasLayout, 'MathML has no layout');
       assert(metrics.currentWeek.endsWith(`/weeks/${week.id}/`));
       assert(metrics.scrollWidth <= width + 1, `horizontal overflow: ${JSON.stringify(metrics)}`);

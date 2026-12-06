@@ -1,5 +1,5 @@
 import { all, article, attr, bookHeader, esc, hasClass, json, norm, parse, path, read, serialize, set, sha, text, weekForFilename, write } from './lib.mjs';
-import { cleanReferences, collectReferences, encodePath, referenceBody } from './references.mjs';
+import { cleanReferences, collectReferences, encodePath, pathForReference, referenceBody } from './references.mjs';
 
 const catalog=await json('materials/catalog.json');
 const manifest=await json('source/manifest.json');
@@ -53,7 +53,7 @@ const home=parse(edits.reduce((s,[a,b])=>s.replace(a,b),await read('textbook/ind
 const legacy = tag(home,'source-coverage');
 if (legacy?.parentNode.tagName === 'section') replace(legacy.parentNode,fragment('<section><h2 id="source-coverage">References（参考资料）</h2><p>课件、教程和论文集中在<a href="references.html">全书参考资料</a>。</p></section>'));
 const limits = tag(home,'material-limits');
-if (limits?.parentNode.tagName === 'section') replace(limits.parentNode,fragment('<p id="material-limits"><a href="references.html#notes">原资料中的三处限制</a></p>'));
+if (limits) replace(limits.parentNode.tagName === 'section' ? limits.parentNode : limits,fragment('<p id="material-limits"><a href="references.html#notes">课件与论文的勘误及限制</a></p>'));
 for (const n of all(article(home),n=>n.tagName==='p')) {
  if (norm(text(n)).startsWith('“原资料”给出')) replace(n,fragment('<p>课件和论文放在文末。遇到不会的术语时，可以先搜索，再回到本章继续读。</p>'));
 }
@@ -76,9 +76,52 @@ const subtitle=all(refHeader,n=>hasClass(n,'book-subtitle'))[0];
 if(subtitle)replace(subtitle,fragment('<p class="book-subtitle">CS5486 · 十二周教材</p>'));
 const title=all(refDoc,n=>n.tagName==='title')[0];title.childNodes[0].value='CS5486 · References';
 docs.set('references.html',refDoc);
-const sections=index.sections.filter(s=>!['references.html'].includes(s.path));
-sections.push({path:'references.html',anchor:'references-title',title:'References（参考资料）',aliases:['参考资料'],source_ids:[]});
-index.sections=sections;
+const sections = [];
+const previous = new Map(index.sections.map(s => [s.path+'#'+s.anchor, s]));
+function updateChapterMenu(doc, links) {
+ const toc = '<ol class="toc">' + links.map(({level,anchor,title}) =>
+   `<li class="toc-${level}"><a href="#${esc(anchor)}">${esc(title)}</a></li>`).join('\n') + '</ol>';
+ const nav = tag(doc, 'ln-chapter');
+ replace(all(nav, n => n.tagName === 'ol')[0], fragment(toc));
+ for (const fallback of all(doc, n => n.tagName === 'noscript')) {
+   const block = fallback.childNodes.find(n => n.value?.includes('fallback-navigation'));
+   if (block) {
+     const start = block.value.lastIndexOf('<ol class="toc">');
+     if (start < 0) throw new Error('Missing fallback chapter menu');
+     block.value = block.value.slice(0,start) + toc + block.value.slice(block.value.indexOf('</ol>',start)+5);
+   }
+ }
+}
+for (const [file, doc] of docs) {
+ const links = [];
+ for (const node of all(article(doc), n => attr(n,'id'))) {
+   const anchor = attr(node,'id');
+   const saved = previous.get(file+'#'+anchor);
+   const heading = ['h2','h3'].includes(node.tagName);
+   if (!saved && !heading && !['references-title','course-archive'].includes(anchor)) continue;
+   const title = heading ? norm(text(node)) : anchor === 'course-archive' ? '课程材料归档' : saved?.title || 'References（参考资料）';
+   const aliases = (attr(node,'data-aliases') || '').split('|').filter(Boolean);
+   sections.push(saved || {path:file, anchor, title, aliases, source_ids:[]});
+   if (heading || ['course-archive','notes'].includes(anchor) && file==='references.html') links.push({level:heading ? node.tagName : 'h2',anchor,title});
+ }
+ if (file.startsWith('chapters/')) updateChapterMenu(doc,links);
+ if (file === 'references.html') {
+   const archive = sections.find(s => s.path === file && s.anchor === 'course-archive');
+   const paths = new Set(catalog.files.filter(item => item.export_relative_path).map(item => item.path));
+   archive.source_ids = index.sources.flatMap((source, i) => paths.has(source.path) ? [i] : []);
+ }
+ if (file==='references.html') updateChapterMenu(doc,[{level:'h2',anchor:'course-archive',title:'课程材料归档'},{level:'h2',anchor:'notes',title:'资料限制'}]);
+}
+for (const ref of refs.values()) {
+ const target = pathForReference(catalog,ref.file);
+ const id = index.sources.findIndex(item => item.path === target);
+ if (id < 0) continue;
+ for (const context of ref.occurrences) {
+   const section = sections.find(s => s.path === 'chapters/week'+context.week+'.html' && s.anchor === context.anchor);
+   if (section && !section.source_ids.includes(id)) section.source_ids.push(id);
+ }
+}
+index.sections = sections;
 const old=JSON.parse(text(tag(home,'ln-book-data'))).entries;
 const oldChapter=new Map(old.map(o=>[o.href,o.chapter]));
 function passages(doc, anchors){
@@ -105,7 +148,7 @@ for(const [p,d] of docs){
   if(/^h[2-4]$/.test(target.tagName))s.title=norm(text(target));
   const relative=p===s.path?'':route(p,s.path);
   const oldHref=(s.path==='index.html'?'':s.path)+'#'+s.anchor;
-  return {...{title:s.title,aliases:s.aliases},text:norm(passagesByFile.get(s.path).get(s.anchor)||text(target)),chapter:oldChapter.get(oldHref)||s.title,href:relative+'#'+s.anchor};
+  return {...{title:s.title,aliases:s.aliases},text:norm(passagesByFile.get(s.path).get(s.anchor)||text(target)),chapter:oldChapter.get(oldHref)||norm(text(tag(docs.get(s.path),'page-title')))||s.title,href:relative+'#'+s.anchor};
  });
  const data=tag(d,'ln-book-data');
  data.childNodes[0].value=JSON.stringify({entries:records}).replace(/</g,'\\u003c');
@@ -123,6 +166,11 @@ for(const [p,d] of docs){
   return encodePath(path.posix.relative(path.posix.dirname(mirror),absolute))+(hash?'#'+hash:'');
  }
  for(const n of all(copy))for(const a of n.attrs||[])if(['href','src'].includes(a.name))a.value=rebase(a.value);
+ for (const placeholder of all(copy, n => n.tagName === 'noscript')) {
+   for (const raw of placeholder.childNodes) if (raw.nodeName === '#text') {
+     raw.value = raw.value.replace(/href="([^"]+)"/g, (_, href) => 'href="' + rebase(href) + '"');
+   }
+ }
  const mirrorData=tag(copy,'ln-book-data');
  const mirrorRecords=records.map(r=>({...r,href:rebase(r.href)}));
  mirrorData.childNodes[0].value=JSON.stringify({entries:mirrorRecords}).replace(/</g,'\\u003c');

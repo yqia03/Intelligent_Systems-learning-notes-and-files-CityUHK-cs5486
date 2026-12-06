@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Categorized original course materials. Academic PDF bytes are preserved. Publication copies may have portable links or privacy-clean paths; source_sha256 identifies the original input bytes.",
+  "description": "Categorized original course materials. Original PDF and PowerPoint bytes are preserved. Publication copies may have portable links or privacy-clean paths; source_sha256 identifies the original input bytes.",
   "files": [
     {
       "path": "materials/lectures/CS5486-2026.pdf",
@@ -10,7 +10,19 @@
       "source_sha256": "e4aedaf610f9e662be19f52fb31f03e648f7128f3ec949b46548af9a8755af10",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original course slides and course overview"
+      "purpose": "Original course slides and course overview",
+      "export_relative_path": "CS5486-2026.pdf"
+    },
+    {
+      "path": "materials/lectures/CS5486.pdf",
+      "source_relative_path": "course_files_export 2/CS5486.pdf",
+      "bytes": 9571414,
+      "sha256": "0787903eb1940759156e0f79877ccde53fe74a6c9efdd8768788d5d992bf9af6",
+      "source_sha256": "0787903eb1940759156e0f79877ccde53fe74a6c9efdd8768788d5d992bf9af6",
+      "sanitized": false,
+      "modified": false,
+      "purpose": "Full course slide deck, December 2026 export",
+      "export_relative_path": "CS5486.pdf"
     },
     {
       "path": "materials/lectures/CS5486a-2026.pdf",
@@ -340,7 +352,8 @@
       "source_sha256": "287a70f602123c8c1d15dfc8b9eba6a812b8282e6f46170e5e839ea8d7f279cb",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original supplementary paper or technical reference"
+      "purpose": "Original supplementary paper or technical reference",
+      "export_relative_path": "ASSPM-Lippmann1987.pdf"
     },
     {
       "path": "materials/papers/Adaptive Resonance Theory.pdf",
@@ -350,7 +363,19 @@
       "source_sha256": "253b0ddc2683c58bf355906921597acda5e640c7824f5efcaff7c9e66acc602e",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original added paper or technical reference"
+      "purpose": "Original added paper or technical reference",
+      "export_relative_path": "Tutorials/Adaptive Resonance Theory.pdf"
+    },
+    {
+      "path": "materials/papers/Bidirectional_associative_memories.pdf",
+      "source_relative_path": "course_files_export 2/Bidirectional_associative_memories.pdf",
+      "bytes": 1304129,
+      "sha256": "3b713f0855414c4dd96612dbbf31e3c6f8a34974863072474794e6dc2ff34a38",
+      "source_sha256": "3b713f0855414c4dd96612dbbf31e3c6f8a34974863072474794e6dc2ff34a38",
+      "sanitized": false,
+      "modified": false,
+      "purpose": "Original supplementary reading",
+      "export_relative_path": "Bidirectional_associative_memories.pdf"
     },
     {
       "path": "materials/papers/CS-Broomhead-Lowe1988.pdf",
@@ -360,7 +385,8 @@
       "source_sha256": "35c53de0663759607a24361b1b3a51e073cbb7688640fc78d17bd3b6dfdac4a1",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original supplementary paper or technical reference"
+      "purpose": "Original supplementary paper or technical reference",
+      "export_relative_path": "CS-Broomhead-Lowe1988.pdf"
     },
     {
       "path": "materials/papers/LS-SVM-load.pdf",
@@ -370,7 +396,8 @@
       "source_sha256": "b3b3ca21d2979d440c5472556bf2b1015c8fcf78e6242275b5ff71b424a76071",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original added paper or technical reference"
+      "purpose": "Original added paper or technical reference",
+      "export_relative_path": "LS-SVM-load.pdf"
     },
     {
       "path": "materials/papers/NPL-LS_SVM.pdf",
@@ -380,7 +407,8 @@
       "source_sha256": "21807ca59512bbea3789160a7ff3d1a27bc1687de0f624b27acd08bfa41cc2ba",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original added paper or technical reference"
+      "purpose": "Original added paper or technical reference",
+      "export_relative_path": "NPL-LS_SVM.pdf"
     },
     {
       "path": "materials/papers/Nature1986.pdf",
@@ -390,7 +418,8 @@
       "source_sha256": "1f7b0339d34bb6dac27d6433a7b271e161251c641d1ca67242284f0a5d6ac19e",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original supplementary paper or technical reference"
+      "purpose": "Original supplementary paper or technical reference",
+      "export_relative_path": "Nature1986.pdf"
     },
     {
       "path": "materials/papers/SVR-tutorial.pdf",
@@ -400,7 +429,8 @@
       "source_sha256": "acc07921ddf2ccb24ff354e3b4f6cfd9ceac92af29edfa9520bfa1b0d545e636",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original added paper or technical reference"
+      "purpose": "Original added paper or technical reference",
+      "export_relative_path": "SVR-tutorial.pdf"
     },
     {
       "path": "materials/papers/SVR.pdf",
@@ -410,7 +440,8 @@
       "source_sha256": "927bb29c0c306eba333d94378ed57c47670ddaf54c915cbed5f1308e4765ce63",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original added paper or technical reference"
+      "purpose": "Original added paper or technical reference",
+      "export_relative_path": "SVR.pdf"
     },
     {
       "path": "materials/papers/TLU.pdf",
@@ -420,7 +451,8 @@
       "source_sha256": "1bbf7abd15cabed62064cc8d72cd0cf1139ee4fbfc55494a1259b1dd96d7175f",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original supplementary paper or technical reference"
+      "purpose": "Original supplementary paper or technical reference",
+      "export_relative_path": "TLU.pdf"
     },
     {
       "path": "materials/prompts/CS5486-12周教材生成提示词.txt",
@@ -455,9 +487,9 @@
     {
       "path": "materials/study-notes/CS5486-Week01-学习教材.html",
       "source_relative_path": "textbook/chapters/week01.html",
-      "bytes": 1159244,
-      "sha256": "ae6b7fe34398191944dea6febdc50605340558db6274f6efdb08ceaa37b5b3c2",
-      "source_sha256": "cbfe803c7aab88c76f0b6451b49c22f2d2f0271615f56eedef0f0ae3a2c7d0ae",
+      "bytes": 1212634,
+      "sha256": "be6e514735dc2657c336c8c338a501a177e857a6a481be3899ba2a326a60ba57",
+      "source_sha256": "d8cfa0c77b0c86fa0d7a06f46ad039f8489c1d7b4c27a979311d8c642582c5cd",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -465,9 +497,9 @@
     {
       "path": "materials/study-notes/CS5486-Week02-学习教材.html",
       "source_relative_path": "textbook/chapters/week02.html",
-      "bytes": 1173669,
-      "sha256": "a2ea6c4e491c23b82115e2fb48183227b9307a2fbb8e7360129a846b9548c79c",
-      "source_sha256": "a134809dce77eb6153d802ac8a0e6851fc02433ff1958e5ecf8e25b9002cc5ab",
+      "bytes": 1227059,
+      "sha256": "fb5f718a1e0d36162039d44985c6c3b2f9ed712a8eca01292167c65590cf5f74",
+      "source_sha256": "c2a8f407e46d981acaf80b98be7e4bd9a14f17d8f5cf7a2b0754a726164c28ba",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -475,9 +507,9 @@
     {
       "path": "materials/study-notes/CS5486-Week03-学习教材.html",
       "source_relative_path": "textbook/chapters/week03.html",
-      "bytes": 1248561,
-      "sha256": "672f52e52a033a61226db03faa4a3ab69bff4cdaa2d38fe2fbb31a8c2ed78486",
-      "source_sha256": "07e6d726f048bd6f962df96d55f6eb9015420049b7004822673f0984928b68f2",
+      "bytes": 1301951,
+      "sha256": "357dee745b72e0f6500a00bc8453bc1cb665de43a9e60077c77d5d116e28ba74",
+      "source_sha256": "c4c508f76176a28ea21638b306842ac30e19ef385712e20f57978d680cc8e7fa",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -485,9 +517,9 @@
     {
       "path": "materials/study-notes/CS5486-Week04-学习教材.html",
       "source_relative_path": "textbook/chapters/week04.html",
-      "bytes": 1252976,
-      "sha256": "0cc19d38ce3c346a7fff3bdffed6159d3cd0b37016fa6058f9d6c8cb6ca99b75",
-      "source_sha256": "962bce78ccc3cfec3435791ee62287b1a90a3e1c46d864d7c0346767d5755493",
+      "bytes": 1306366,
+      "sha256": "ad334a8638f9fd00bc15c33793b8ce46a8a94dac4d81a0f31f2ae7554c530b2d",
+      "source_sha256": "f0e1fc2c6d220d73c0d958305f7fc8d98b87aedd02a04e4588d8873b1d9d5eab",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -495,9 +527,9 @@
     {
       "path": "materials/study-notes/CS5486-Week05-学习教材.html",
       "source_relative_path": "textbook/chapters/week05.html",
-      "bytes": 1247238,
-      "sha256": "7e79bbcfdb7480effd1dc477425eb888e2052c03e9ae9f72c5bd6452f6c22e53",
-      "source_sha256": "20e6d2ee36832e8f2c584662895ae14d2ca172e70125010260d428f80bf07447",
+      "bytes": 1300616,
+      "sha256": "d57006339ce9d4a72520e0bb21ede4baaef01df84070b0be88f2c5c0a1e9378f",
+      "source_sha256": "9b9b0247afc0caf218f61057d518af110ace80ad845c0dc392857d68247f9619",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -505,9 +537,9 @@
     {
       "path": "materials/study-notes/CS5486-Week06-学习教材.html",
       "source_relative_path": "textbook/chapters/week06.html",
-      "bytes": 1172804,
-      "sha256": "156f3ddcd3e7c80a68f93ff1d7fdd227bcf5f10a09a45871ebf867dae75c8132",
-      "source_sha256": "a6560285d013557a6a309a2edfaea38613065aee2e246d915d3d0c89997b84a3",
+      "bytes": 1227744,
+      "sha256": "710c68ab4cc11c63341ca67f990b8eed23c1157f94d4a5d059f7294e9786033b",
+      "source_sha256": "01c5a530811ad42747b74c9c59cd03611b9be3b8961a2eb6db6bdb1a17d90215",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -515,9 +547,9 @@
     {
       "path": "materials/study-notes/CS5486-Week07-学习教材.html",
       "source_relative_path": "textbook/chapters/week07.html",
-      "bytes": 1218412,
-      "sha256": "3e5d61f2d71bb35cf9824d1b77c73b6044501b86d179df09b9fe3e6cb2475582",
-      "source_sha256": "ea19581a897255c093ad0cf7c12dc2367fcdcf715eae5bd56b807dd432229c86",
+      "bytes": 1293747,
+      "sha256": "d1f61593e09f6129e691a62b1a024bd55e0f608bfbe8c61d8b90dd42082f8242",
+      "source_sha256": "156024289c634b48d349aeaa8d7dd87f932b56d187b35bc2afc48c134cfc8215",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -525,9 +557,9 @@
     {
       "path": "materials/study-notes/CS5486-Week08-学习教材.html",
       "source_relative_path": "textbook/chapters/week08.html",
-      "bytes": 1234260,
-      "sha256": "2642c5eebfb9847e77014abe64dddd6d4691ac30a0b902434774864d0e2ec97a",
-      "source_sha256": "6be79a20516cfb9c306b892a6040d6dbc9efe65c1c864e3a17d8cd45b9e829e3",
+      "bytes": 1291502,
+      "sha256": "b3b49f84ae66d6ef31abb349335cbb5c83a138ece58656adc420283196bfaa0e",
+      "source_sha256": "f3f37afe4c6829e33d5dda05ffbb59b1b7bb4f885765acd799a3034cee5deec4",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -535,9 +567,9 @@
     {
       "path": "materials/study-notes/CS5486-Week09-学习教材.html",
       "source_relative_path": "textbook/chapters/week09.html",
-      "bytes": 1198623,
-      "sha256": "7c30a018bd074dce003d782c8b3bdc4f94286e70b21aa783c82bb53bae9bf8cd",
-      "source_sha256": "97f1ea5fa4bde19a23db867eb6c8d29376f21914ece44bef9101c3eba842f595",
+      "bytes": 1253520,
+      "sha256": "0b18ce09508ca8e4fd1b5134b7aad578c4926dcd013198a5cdb394cbb0fdedf4",
+      "source_sha256": "99e5e60bf3518b37e8ff1f6d4eafdf3d8118008f093e4f2e33acdd3f9fa99b29",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -545,9 +577,9 @@
     {
       "path": "materials/study-notes/CS5486-Week10-学习教材.html",
       "source_relative_path": "textbook/chapters/week10.html",
-      "bytes": 1271876,
-      "sha256": "51c042725d1604cffb68610030c6bcd37b37e1b107976b5c90d7651ba71ed6b8",
-      "source_sha256": "1398f62dd7f9aa6691f977bfd39a9227fe751fb1d3530177b46f3ac601a830b0",
+      "bytes": 1339170,
+      "sha256": "5ada3239a2a6c2206213f69a0ed1828abdf6387ab6561af92577146c31986db4",
+      "source_sha256": "516bb7141b4a960ababc868db59965ed238abe68ebe38a9c7aab0607e65041f1",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -555,9 +587,9 @@
     {
       "path": "materials/study-notes/CS5486-Week11-学习教材.html",
       "source_relative_path": "textbook/chapters/week11.html",
-      "bytes": 1128973,
-      "sha256": "561d12c619f33a5d827b904dd640fa5b3104fe4c4177ca6eaf3b850e2242d84f",
-      "source_sha256": "55fadac4c047d2dce48eafed7c63020691c189d2e60a48feb9a64c377d5236aa",
+      "bytes": 1197057,
+      "sha256": "998e6ac867d0a87273f4e0b12c3578efa1d37866f364bbd9262e920c8a32900c",
+      "source_sha256": "d19fc556700c19c5a0c5c746040e99ef9b6942fdff8978cc3ae800935f0df7fc",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -565,9 +597,9 @@
     {
       "path": "materials/study-notes/CS5486-Week12-学习教材.html",
       "source_relative_path": "textbook/chapters/week12.html",
-      "bytes": 1183269,
-      "sha256": "7703c395d5bd3f67689510f2b42cee0411110d70d13bf2d188594efab738561b",
-      "source_sha256": "436643a052ac327a3942c1b29b753c4f714aaf57b78302a400524717ee98f631",
+      "bytes": 1240425,
+      "sha256": "328c05a3c4f8ca514ebe68cc31f14a0401a61f1841c71248c788773ef401f951",
+      "source_sha256": "0a399a8605774cf483347d60ef4c4cbcdb15d561a9116ff6c1528871b263f792",
       "sanitized": true,
       "modified": true,
       "purpose": "Latest textbook chapter; companion images and navigation are in textbook/."
@@ -590,7 +622,8 @@
       "source_sha256": "40c4ba9f8f3df7416485941f640148995831a6db866e68eb30ec3ec11a9b9592",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original course tutorial"
+      "purpose": "Original course tutorial",
+      "export_relative_path": "Tutorials/Perceptron_Adaline.pdf"
     },
     {
       "path": "materials/tutorials/Tutorial 1.pdf",
@@ -600,7 +633,19 @@
       "source_sha256": "d55223574b7b59be7f34e15a86dafa9f37e4b1c37f8e4bf63da979d08143f009",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original course tutorial"
+      "purpose": "Original course tutorial",
+      "export_relative_path": "Tutorials/Tutorial 1.pdf"
+    },
+    {
+      "path": "materials/tutorials/Tutorial 10 Fuzzy Systems.pdf",
+      "source_relative_path": "course_files_export 2/Tutorials/Tutorial 10 Fuzzy Systems.pdf",
+      "bytes": 303474,
+      "sha256": "a62abc631341f2bc772942b9c0304e11dcc1616b8a2a64c4352978587101a31a",
+      "source_sha256": "a62abc631341f2bc772942b9c0304e11dcc1616b8a2a64c4352978587101a31a",
+      "sanitized": false,
+      "modified": false,
+      "purpose": "Original course tutorial",
+      "export_relative_path": "Tutorials/Tutorial 10 Fuzzy Systems.pdf"
     },
     {
       "path": "materials/tutorials/Tutorial 2- M-P neuron.pdf",
@@ -610,7 +655,8 @@
       "source_sha256": "5c90916d84b6fdb872f36312991a380a8dc41324fdf7675b94626f906e43b560",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original course tutorial"
+      "purpose": "Original course tutorial",
+      "export_relative_path": "Tutorials/Tutorial 2- M-P neuron.pdf"
     },
     {
       "path": "materials/tutorials/Tutorial 7 - SVM and LS-SVM_1.pdf",
@@ -620,7 +666,41 @@
       "source_sha256": "b3623015e119fa69d8e3a6eef30f6eca894f06b62988950469b875bbf5df9d62",
       "sanitized": false,
       "modified": false,
-      "purpose": "Original course tutorial"
+      "purpose": "Original course tutorial",
+      "export_relative_path": "Tutorials/Tutorial 7 - SVM and LS-SVM_1.pdf"
+    },
+    {
+      "path": "materials/tutorials/Tutorial 9 BAM.pdf",
+      "source_relative_path": "course_files_export 2/Tutorials/Tutorial 9 BAM.pdf",
+      "bytes": 524218,
+      "sha256": "e6866c64d292e1e4975d72905f97aaddbeeed2e7c9f1cc1065ba38ffef3e6e3e",
+      "source_sha256": "e6866c64d292e1e4975d72905f97aaddbeeed2e7c9f1cc1065ba38ffef3e6e3e",
+      "sanitized": false,
+      "modified": false,
+      "purpose": "Original course tutorial",
+      "export_relative_path": "Tutorials/Tutorial 9 BAM.pdf"
+    },
+    {
+      "path": "materials/tutorials/Tutorial11_Evolutionary_Computation.pptx",
+      "source_relative_path": "course_files_export 2/Tutorials/Tutorial11_Evolutionary_Computation.pptx",
+      "bytes": 302001,
+      "sha256": "c0ccc35376746e8ddc5d1e86c9cad3fdb4be30311276a32b6f686d5df1fa0c83",
+      "source_sha256": "c0ccc35376746e8ddc5d1e86c9cad3fdb4be30311276a32b6f686d5df1fa0c83",
+      "sanitized": false,
+      "modified": false,
+      "purpose": "Original course tutorial",
+      "export_relative_path": "Tutorials/Tutorial11_Evolutionary_Computation.pptx"
+    },
+    {
+      "path": "materials/tutorials/Tutorial8_Hopfield_Networks.pptx",
+      "source_relative_path": "course_files_export 2/Tutorials/Tutorial8_Hopfield_Networks.pptx",
+      "bytes": 226152,
+      "sha256": "780408af7fd643800ba09150f193afc98a7c9a92c7290b845f5c0559f6f89dff",
+      "source_sha256": "780408af7fd643800ba09150f193afc98a7c9a92c7290b845f5c0559f6f89dff",
+      "sanitized": false,
+      "modified": false,
+      "purpose": "Original course tutorial",
+      "export_relative_path": "Tutorials/Tutorial8_Hopfield_Networks.pptx"
     }
   ]
 }

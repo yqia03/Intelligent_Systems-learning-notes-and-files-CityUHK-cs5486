@@ -199,6 +199,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="dynamics">Discrete Hopfield dynamics（离散 Hopfield 动力学） · 2</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=203" data-section="dynamics" data-locator="PDF 第 203–207 页">CS5486.pdf，PDF 第 203–207 页</a></p>
 <h3 id="recurrent">Recurrent network（循环网络）与 State（状态） · 2.1</h3>
 <div class="importance"><span class="rating">★★★★★ · 5/5 核心基础</span><span>理由：只有区分固定权重和变化状态，才能理解存储与回忆的分工。</span></div>
 <p><strong>Feedforward network（前馈网络）</strong>把信号沿层次向前传；<strong>Recurrent network（循环网络）</strong>把输出反馈到网络内部，当前输出会影响下一次输出。Hopfield 是单层循环网络：没有一条“从隐藏层走到输出层就完成”的固定路径，而是同一组节点反复修正状态。课件以 John Hopfield 的 1982 年论文作为这一模型的重要历史入口。</p>
@@ -270,6 +271,14 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 <p class="source">原资料：Lecture_slides_full semester.pdf，实际页 183–184。有限状态论证、单比特局部最小解释、零场与公平性补足、自连接反例为教学补充。</p>
 <p class="memory-cue"><strong>记忆线索：</strong>不动点要求各节点在当前状态下都不需要改变。</p>
 <div class="checkpoint"><p><strong>理解检查：</strong>一轮只检查了一个节点且它没变，能否确认全网络是不动点？</p><details><summary>查看解析</summary><p class="answer">不能；其他节点可能仍不稳定，需按规则检查全部节点。</p></details></div>
+<h3 id="lyapunov-stability-test">Lyapunov stability theory（如何区分稳定与渐近稳定）</h3>
+<div class="importance"><span class="rating">★★★★☆ · 4/5 重要方法</span><span>稳定性判据说明一条能量曲线能支持哪种结论，也为连续 Hopfield 网络的分析作准备。</span></div>
+<p>从平衡点附近轻轻推开一个系统，可能有两种表现。初值取得足够近，以后就能一直保持在指定的小邻域内，这叫 <strong>Lyapunov stability（李雅普诺夫稳定）</strong>。如果附近的轨迹还会随时间趋近平衡点，就有 <strong>asymptotic stability（渐近稳定）</strong>。Lyapunov 的思路是找一个随状态变化的数值，沿运动观察它，省去逐条求解轨迹的工作。</p>
+<p>把目标平衡点移到原点。若一个连续的候选函数 <i>V</i> 在原点为零、在附近其他点大于零，就称它在此邻域正定。它的低值区域可以围住原点。若每步变化 Δ<i>V</i> ≤ 0，起点足够靠近时，轨迹不会越过一个更高的等值边界。在通常的自治系统连续性条件下，这给出局部稳定的充分判据。若原点以外的每一步都有 Δ<i>V</i> &lt; 0，则相应的严格判据给出局部渐近稳定。连续时间把一步的变化换成沿轨迹的时间导数，要求 <i>V</i> 可微。</p>
+<div class="worked-example"><strong class="callout-title">教学示例 · 用同一个函数检验两种更新</strong><p>取 <i>V</i>(<i>x</i>) = <i>x</i><sup>2</sup>。第一条更新把 <i>x</i> 变为 −<i>x</i>。从 0.1 出发，轨迹在 0.1 和 −0.1 之间来回，<i>V</i> 始终为 0.01；初始距离多小，以后就保持多小。第二条更新把 <i>x</i> 变为 <i>x</i>/2。每步的 <i>V</i> 都变为原来的四分之一，差为 −3<i>x</i><sup>2</sup>/4，除原点外严格小于零。此时状态也逐步接近零。</p></div>
+<p>回到离散 Hopfield 网络，常用能量可以取负值，也可能有多个不动点。前一节的有限状态论证使用的是每次实际翻转都使能量严格下降、零场保持和公平更新，得到最终停在某个不动点的结论。要断定会恢复哪一幅特定记忆，还要考察初始状态属于哪一个吸引域。</p>
+<div class="checkpoint"><p><strong>理解检查</strong>　观测到状态的能量一直是同一个值，能据此判断状态静止吗？</p><details><summary>查看解析</summary><p>两个不同状态可以有相同能量。上例的符号翻转保持能量却持续改变状态，需要更强的下降条件或进一步检查更新方程。</p></details></div>
+<p class="source">课程讲义 <a href="../../materials/lectures/CS5486.pdf#page=207" data-locator="第 207–211 页">CS5486.pdf，第 207–211 页</a>。第 208 页介绍 Aleksandr Lyapunov；第 209 页给出稳定性判据，第 210–211 页回到离散 Hopfield 能量。两条标量更新是教学示例。</p>
 <h3 id="synchronous-cycle">Synchronous two-cycle（同步二周期）反例 · 3.4</h3>
 <div class="importance"><span class="rating">★★★★☆ · 4/5 重要方法</span><span>理由：一个小反例即可阻止把异步收敛结论误套到同步更新。</span></div>
 <p>继续使用第 2 章的两节点网络，<span class="math-inline-scroll"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></span>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow></math>。它完全对称且零对角。同步更新让每个节点复制另一个节点的旧值：</p>
@@ -319,6 +328,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="learning">Outer-product learning（外积学习） · 5</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=211" data-section="learning" data-locator="PDF 第 211–223 页">CS5486.pdf，PDF 第 211–223 页</a></p>
 <h3 id="hebb-storage">Hebbian storage（用成对关系写入权重） · 5.1</h3>
 <div class="importance"><span class="rating">★★★★★ · 5/5 核心基础</span><span>理由：这是本周两种联想网络共享的存储机制。</span></div>
 <p>假设一个模式中，节点 1 和 2 都是 +1；希望检索时它们互相支持同号。若一个是 +1、另一个是 −1，就希望它们互相支持异号。乘积 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>i</mi></msub><msub><mi>s</mi><mi>j</mi></msub></mrow></math> 恰好把这两种关系编码成 +1 和 −1。因此，对每个要存储的模式形成一次外积，再把各模式的贡献加在一起。</p>
@@ -376,6 +386,21 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 <p class="memory-cue"><strong>记忆线索：</strong>每一步先用当前状态算局部场，再更新一个节点并核算新能量。</p>
 
 <div class="worked-example stss-example"><strong class="callout-title">教学示例 · 从一对像素读出权重方向</strong><p>想存下 (＋1, −1) 这一对状态。两项相乘是 −1，所以这个模式给两节点间的连接一个负贡献。若检索时第二个节点是 −1，这条负连接传给第一个节点的贡献是正的，正好支持第一个节点取 ＋1。存入其他模式以后还要把它们的贡献相加，结果不一定继续支持这一对。</p></div>
+<h3 id="tutorial-hopfield-edges" data-aliases="Tutorial 8|Hopfield Networks|connection score|连线能量">Energy per connection（沿连线核对一次纠错）</h3>
+<div class="importance"><span class="rating">★★★★☆ · 4/5 重要方法</span><span>逐条连线计分，可以独立检查局部场、状态翻转和总能量是否一致。</span></div>
+<p>Tutorial 8 的五个节点与上节例题 A 存同一个原型。把线索换成 (1, −1, −1, 1, −1)<sup>T</sup>，只有第 2 位错。看网络图时，圈内数字是这一次的状态，线上数字是存储时定下的权重。假设阈值均为零，每条无向边只记一次，得分为 −<i>w</i><sub>ij</sub><i>v</i><sub>i</sub><i>v</i><sub>j</sub>。例如 1–3 的权重为 −1，两端一正一负，得分仍为 −1。正权偏好同号，负权偏好异号，两类偏好满足时都会降低能量。</p>
+<div class="table-wrap"><table><caption>用图中的十条边复核第 2 位的变化</caption><thead><tr><th>时刻</th><th>与第 2 位相连的四条边</th><th>其余六条边</th><th>总能量</th></tr></thead><tbody><tr><td>第 2 位为 −1</td><td>各得 +1</td><td>各得 −1</td><td>4 − 6 = −2</td></tr><tr><td>第 2 位改为 +1</td><td>各得 −1</td><td>各得 −1</td><td>−4 − 6 = −10</td></tr></tbody></table></div>
+<p>按 1 到 5 顺序扫描，局部场依次为 2、4、−4、4、−4。第二步只需读权重表第 2 行，四个邻居的贡献均为 +1，便能修正错误。全网能量下降 8，正好等于四条边各降 2。下一遍检查第 1 位的场变成 4，因为它读到新的第 2 位；整遍无人改变才停止。注意讲义在局部场恰为零时取 +1，本章例题 A 则保持旧值。本题所有实际检查的场都非零，两种约定给出相同轨迹。</p>
+<div class="checkpoint"><p><strong>理解检查</strong>　若全体节点同时取原型的相反数，每条边的分数会怎样？</p><details><summary>查看解析</summary><p>两个端点同时变号，相乘的结果不变，十条边仍各得 −1。对于这个单原型、零阈值网络，此时每个局部场都与相应状态同号，也会停住。即使算出了最低能量，线索仍可能到达原型的反相图案。</p></details></div>
+<p class="memory-cue">更新看一个圈收到的和，复核能量看每条边两端是否符合权重的偏好。</p>
+<p class="source"><a href="../../materials/tutorials/Tutorial8_Hopfield_Networks.pptx" data-locator="幻灯片 3–21、25–26" data-section="tutorial-hopfield-edges">Tutorial8_Hopfield_Networks.pptx，幻灯片 3–21、25–26</a>。来源：Tutorials/Tutorial8_Hopfield_Networks.pptx，幻灯片 3–21、25–26。反相推论为按本例权重复算的教学补充。</p>
+
+<h3 id="tutorial-hopfield-applications" data-aliases="pattern recovery|route planning|attention|现代 Hopfield 网络">Applications of associative recall（从像素恢复到内容检索）</h3>
+<div class="importance"><span class="rating">★★★☆☆ · 3/5 理解支撑</span><span>同一张能量图或相关性图中，数字代表的对象取决于任务的编码。</span></div>
+<p>教程第 22 张的字母 A 占 7 行、5 列。按固定顺序展开后得到 35 个双极性像素；中图与左图相差三格，右图画出想恢复的整幅图。五节点例子的“一个圈”在这里变成一个像素。全连接实现需要为每一对节点存权重，35 个节点有 35 × 34 ÷ 2 = 595 条无向边，规模随节点数的平方增长。</p>
+<p>第 23 张的五个点换成了五个停靠站。两条候选路线都访问每个点一次并回到起点，左图有交叉，右图沿外围走；要让网络偏好后一条，需要把长度和违反访问规则的代价写进能量。此处的两张图是候选解示意，连续网络如何编码“城市 × 次序”见<a href="week08.html#tsp-encoding">第 8 周的 TSP 编码</a>。</p>
+<p>第 24 张把线索换为“会喵喵叫的宠物”。在猫、狗、公交车三项中，图把更大权重给与猫相关的信息。它指出现代 Hopfield 网络与注意力机制都可以按内容的相关性读出信息。现代模型使用连续表示和不同的更新规则；这张图提供的是检索直觉，未给出一组可代入经典离散能量的权重。</p>
+<p class="source"><a href="../../materials/tutorials/Tutorial8_Hopfield_Networks.pptx" data-locator="幻灯片 22–25" data-section="tutorial-hopfield-applications">Tutorial8_Hopfield_Networks.pptx，幻灯片 22–25</a>。来源：Tutorials/Tutorial8_Hopfield_Networks.pptx，幻灯片 22–25。像素数、连线数为依图计算。</p>
 </section>
 <section>
 <h2 id="limits">Memory limits（记忆容量与局限） · 6</h2>
@@ -438,6 +463,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="bam">Bidirectional Associative Memory（双向联想记忆） · 8</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=225" data-section="bam" data-locator="PDF 第 225–228 页">CS5486.pdf，PDF 第 225–228 页</a></p>
 <h3 id="bam-architecture">BAM architecture（两层结构：从一组状态回想另一组） · 8.1</h3>
 <div class="importance"><span class="rating">★★★★★ · 5/5 核心基础</span><span>理由：它是异联想与双向检索的结构基础，也决定权重矩阵的方向。</span></div>
 <p>如果输入是一张照片的编码，输出是一个姓名的编码，两者不必一样长。把它们挤在同一个自联想向量中并不是唯一办法；BAM 使用两组状态，分别表示两种内容，并在两层间来回传递。课件把它归于 <strong>Hetero-associative memory（异联想记忆）</strong>与 <strong>Resonance network（共振网络）</strong>，引用 Bart Kosko 于 1988 年提出的 BAM 工作。</p>
@@ -499,6 +525,50 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 <div class="checkpoint"><span class="callout-title">练习 6：BAM 的三个边界检查</span><p>（a）例题 C 给定 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow></math>，第一步使用哪个矩阵？（b）只知 X 原型正交，是否可以宣布两向都精确？（c）把 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>1</mn></msup></mrow></math> 的第一位翻转，得 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>x</mi><mo stretchy="false">~</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>T</mi></msup></mrow></math>，计算正向场。它说明了什么？</p><details><summary>查看讲解答案</summary><div class="answer"><p>（a）使用 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>W</mi><mi>T</mi></msup><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mn>4</mn><mo>×</mo><mn>2</mn></mrow></msup></mrow></math>，所得场 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mi>T</mi></msup></mrow></math> 的符号为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math>。（b）不能；正向串扰依赖 X 间内积，反向串扰依赖 Y 间内积，要分别检查。（c）<span class="math-inline-scroll"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mover><mi>x</mi><mo stretchy="false">~</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mn>2</mn><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>,</mo><mtext>&nbsp;</mtext><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mn>2</mn><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msup><mo stretchy="false">)</mo><mi>T</mi></msup><mo>=</mo><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>4</mn><msup><mo stretchy="false">)</mo><mi>T</mi></msup></mrow></math></span>。第一位出现平票，其结果依赖 Y 层先前状态或初始化约定，不能从干净模式的正交性直接宣称必然恢复 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mn>1</mn></msup></mrow></math>。若 Y 第一位初为 −1，则可能先得到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow></math>。</p></div></details></div>
 <p class="chapter-bridge">BAM 延续了本周同一条主线：存储通过外积编码关系，检索通过反馈更新状态；能否找对内容，仍必须检查信号、串扰与吸引范围。</p>
 <p class="memory-cue"><strong>记忆线索：</strong>目标信号必须逐位压过其他模式的串扰，才能保证对应位符号正确。</p>
+<h3 id="tutorial-bam-noisy" data-aliases="Tutorial 9 BAM|forward recall|backward recall|带噪双向回忆">Bidirectional recall with a noisy cue（从三个输入位修复一对记忆）</h3>
+<div class="importance"><span class="rating">★★★★★ · 5/5 核心基础</span><span>两次乘法修复不同层，把每个半步的局部场和能量对应起来才能判断何时停止。</span></div>
+<p>想存下三位模式 <i>x</i>* = (1, −1, 1)<sup>T</sup> 与两位模式 <i>y</i>* = (1, −1)<sup>T</sup>。可以把两者想成人脸编码与姓名编码。教程第 8 页的六条线连接 3 个输入节点和 2 个输出节点，每条线往返共用一个数。教程将权重写成 3 × 2 的表，这里用 <i>C</i> 表示。它等于本章前面约定的 <i>W</i><sup>T</sup>。沿任一方向计算时，先用维度核对应该乘哪张表。</p>
+<div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>=</mo><msup><mi>x</mi><mo>*</mo></msup><msup><mrow><mo>(</mo><msup><mi>y</mi><mo>*</mo></msup><mo>)</mo></mrow><mi>T</mi></msup><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>−1</mn></mtd></mtr><mtr><mtd><mn>−1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>−1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
+<p>每一行都是对应输入位乘目标输出的两项。例如第二行取 (−1) × (1, −1) = (−1, 1)。现在固定这张表，故意把输入第 2 位写错，令 <i>x</i> = (1, 1, 1)<sup>T</sup>，初始 <i>y</i> = (1, 1)<sup>T</sup>。局部场大于零取 +1，小于零取 −1，恰为零保留接收节点的旧值。</p>
+<div class="table-wrap"><table><caption>教程的往返修复，能量取 E = −x<sup>T</sup>Cy</caption><thead><tr><th>正在做什么</th><th>接收层的局部场</th><th>更新结果</th><th>能量</th></tr></thead><tbody>
+<tr><td>初始化</td><td>尚未更新</td><td>两层均按初值</td><td>0</td></tr>
+<tr><td>固定 x，算 C<sup>T</sup>x</td><td>(1 − 1 + 1, −1 + 1 − 1)<sup>T</sup></td><td>y 变成 (1, −1)<sup>T</sup></td><td>−2</td></tr>
+<tr><td>固定新的 y，算 Cy</td><td>(2, −2, 2)<sup>T</sup></td><td>x 变成 (1, −1, 1)<sup>T</sup></td><td>−6</td></tr>
+<tr><td>再走一次往返</td><td>先 (3, −3)<sup>T</sup>，再 (2, −2, 2)<sup>T</sup></td><td>两层都保持</td><td>−6</td></tr></tbody></table></div>
+<p>第一步已经认出了配对的输出，此时输入仍有错。第二步，输入第 2 位收到 (−1)(1) + (1)(−1) = −2，才变回 −1。此半步固定 <i>y</i>，拿同一列局部场 (2, −2, 2)<sup>T</sup> 给新旧 <i>x</i> 打分，三个分量之和从 2 变成 6，故能量从 −2 降到 −6。五个双极节点只有 2<sup>5</sup> = 32 种联合状态。交替更新时每次实际改动都降低能量，最终会有一轮两个方向都保持。</p>
+<div class="checkpoint"><p><strong>理解检查</strong>　把线索改成 (−1, 1, 1)<sup>T</sup>，把原先正确的第 1 位也翻转，第一步会想起什么？</p><details><summary>查看解析</summary><p>第一列与线索相乘得 −1 − 1 + 1 = −1；第二列恰好相反，得 +1。于是得到 −<i>y</i>*。反馈场为 (−2, 2, −2)<sup>T</sup>，使输入变成 −<i>x</i>*。再查两向就会保持这个反相配对。一次成功纠正一位，没有给出任意两位错误的保证。</p></details></div>
+<p class="memory-cue">先认出另一层，再用认出的信息反过来修补线索。</p>
+<p class="source"><a href="../../materials/tutorials/Tutorial%209%20BAM.pdf#page=2" data-locator="PDF 第 2–21 页，算例见 11–19 页" data-section="tutorial-bam-noisy">Tutorial 9 BAM.pdf，PDF 第 2–21 页，算例见 11–19 页</a>。来源：Tutorials/Tutorial 9 BAM.pdf，第 2–21 页，其中原题与能量在第 11–19 页。符号 C 用于对齐两份材料。初始能量与两错位线索为教学补算。</p>
+<h3 id="kosko-bidirectional-stability" data-aliases="Kosko|bidirectional stability|subset asynchrony|子集异步">Bidirectional stability（为什么矩形权重也能保证双向稳定）</h3>
+<div class="importance"><span class="rating">★★★★☆ · 4/5 重要方法</span><span>知道能量差依赖哪一层保持不动，才能判断一次并行更新是否适用收敛证明。</span></div>
+<p>Kosko 在论文图 1–2 中分别画出一组节点向另一组的连线，以及两组之间的完整往返结构。设 <i>C</i> 是上节按输入在行、输出在列排成的表。若把两层拼成一列 (<i>x</i>, <i>y</i>)，整个网络的左上和右下两块为零，因为同层没有连接。右上块是 <i>C</i>，左下块是 <i>C</i><sup>T</sup>，所以即使 <i>C</i> 是长方形，拼起来的正方形权重表仍对称。连接反向时能复用同一数值，正是两层共用能量的原因。</p>
+<p>固定 <i>x</i> 时，输出第 <i>j</i> 位的场 <i>h</i><sub>j</sub> 只依赖 <i>x</i>，更新同层的其他输出位不会改变它。把能量写成各输出的贡献之和，可以直接相减：</p>
+<div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ΔE</mi><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>j</mi></munder><mo>(</mo><msubsup><mi>y</mi><mi>j</mi><mo>′</mo></msubsup><mo>−</mo><msub><mi>y</mi><mi>j</mi></msub><mo>)</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><mspace width="1em"/><mi>h</mi><mo>=</mo><msup><mi>C</mi><mi>T</mi></msup><mi>x</mi></mrow></math></div>
+<p>例如从 −1 翻到 +1，变化量为 2；只有场为正时才会这样翻，所以该项对能量的贡献严格为负。未翻者贡献零。零场保持旧值，因而可以一次更新本层一个节点、一个子集或整层。对另一层同理，持续轮流检查所有节点，有限状态和严格下降保证最终停住。这里任意固定的实矩阵都能用于证明；要把某个指定配对存成稳定点，还需另外检验该配对的正反向局部场。</p>
+<div class="checkpoint"><p><strong>理解检查</strong>　若两层都读同一时刻的旧值并同时写回，会怎样？取一个输入、一个输出、唯一权重 +1，从 (1, −1) 出发。</p><details><summary>查看解析</summary><p>两个节点同时模仿对方，得到 (−1, 1)，再同时模仿又回到 (1, −1)。两步能量都为 +1。按教程轮流更新，先更新输出就得到 (1, 1)，能量 −1，再更新输入即保持。哪一层保持固定，是能量差公式的前提。</p></details></div>
+<p class="memory-cue">同层里可以合算许多步，因为这一整层读取的是另一层同一份状态。</p>
+<p class="source"><a href="../../materials/papers/Bidirectional_associative_memories.pdf#page=1" data-locator="PDF 第 1–5 页" data-section="kosko-bidirectional-stability">Bidirectional_associative_memories.pdf，PDF 第 1–5 页</a>。来源：Bidirectional_associative_memories.pdf，PDF 第 1–5 页（刊页 49–53），图 1–2、式 (3)–(12)、(21)。双节点对照为教学示例。</p>
+
+<h3 id="kosko-bipolar-coding" data-aliases="BAM encoding|bipolar complement|binary versus bipolar coding|双极编码|串扰系数">Bipolar coding and crosstalk（哪些线索会增强或抵消一条关联）</h3>
+<div class="importance"><span class="rating">★★★★☆ · 4/5 重要方法</span><span>编码决定内积如何计数，也决定两组看似不同的配对是否向权重表写入同样的信息。</span></div>
+<p>设线索与某个长度为 <i>n</i> 的存储原型有 <i>d</i> 位不同，<i>d</i> 就是 Hamming distance（汉明距离）。改成 −1/+1 编码后，每个相同位对内积贡献 +1，每个不同位贡献 −1。因此内积是 (<i>n</i> − <i>d</i>) − <i>d</i> = <i>n</i> − 2<i>d</i>。这个数就是该原型的配对输出在总场中的系数。以六位为例，相差一位的配对贡献 4 倍自身输出，相差三位的贡献为零，相差五位则贡献 −4 倍，相当于增强其反相输出。最后各配对的贡献逐位相加，符号才决定读出什么。</p>
+<p>二值线索 (1, 0, 0, 1, 0, 1) 与其双极表示 (1, −1, −1, 1, −1, 1) 对应同一图案。若拿前者直接与双极原型做内积，三个零位完全缺席；用后者时，这三位也能支持或反对匹配。论文附录在位值大致平衡并对匹配与失配作对称性假设时比较了这种系数的平均强度和符号。仅凭换成双极编码，仍不能断定每一条特定线索都更容易找回预期记忆。</p>
+<p>同一原则也能解释两项写入操作。把输入、输出同时反号，外积 (−<i>x</i>)(−<i>y</i>)<sup>T</sup> 与 <i>x</i><i>y</i><sup>T</sup> 完全相同；在双极、零阈值且无平票的网络里，一个稳定配对的反相配对也稳定。若只反转输出，外积变成原来的相反数。往未截断、未归一化的外积和中加上这一项，就能精确减去指定配对的一次写入。</p>
+<p>论文把可可靠回忆的配对数粗估为小于两层维数中较小者。正向目标项随输入维数放大，反向目标项随输出维数放大；两侧都可能被其他配对的和淹没。这里还隐含相近输入通常对应相近输出。具体模式应按本章的逐位判据验算，即使配对数低于粗估值，也可能有冲突。</p>
+<div class="worked-example"><p class="callout-title">读原论文的四对模式</p><p>刊页 54 的四个输入各有 15 位，输出各有 10 位。先把模式转成双极向量来写权重，再依原例用 0/1 状态回忆。从第一组输入抹掉末段四个 1，线索变成 <code>101010100000000</code>。乘外积和得到十个场 (6, 6, 2, 2, −2, −2, −6, −6, 6, 6)，阈值化得到 <code>1111000011</code>，恰是第一组输出。这个例子同时使用了双极写入和二值检索，回算能量时要用参与检索的状态编码。</p><p>该页大矩阵第 14、15 行第 2 列印为 0。以第 14 行为例，四个输入在此位的双极值为 (−1, 1, 1, −1)，四个输出的第 2 位为 (1, 1, 1, −1)。逐项相乘求和得到 −1 + 1 + 1 + 1 = 2；第 15 行相应地是 1 − 1 + 1 + 1 = 2。按四对原始模式重建权重，四个干净二值配对的能量分别为 −56、−48、−60、−40，与该页列出的能量吻合。</p></div>
+<div class="checkpoint"><p><strong>理解检查</strong>　同一六位线索与两个原型分别相差 2 位、4 位，若它们配对的输出恰好相同，这两项给正向场多少贡献？</p><details><summary>查看解析</summary><p>系数分别为 6 − 4 = 2 和 6 − 8 = −2。作用在每一位的输出都相同，因此二者之和为零，最终场取决于其他配对。</p></details></div>
+<p class="memory-cue">内积先数输入有多像，外积和再让各自的配对输出按这个系数投票。</p>
+<p class="source"><a href="../../materials/papers/Bidirectional_associative_memories.pdf#page=4" data-locator="PDF 第 4–6、10–11 页" data-section="kosko-bipolar-coding">Bidirectional_associative_memories.pdf，PDF 第 4–6、10–11 页</a>。来源：Bidirectional_associative_memories.pdf，PDF 第 4–6 页（刊页 52–54），式 (15)–(20) 及四组非正交模式；PDF 第 10–11 页（刊页 58–59），附录 Binary versus Bipolar Coding。矩阵校正、局部场及练习为按式复算。</p>
+
+<h3 id="kosko-temporal-memory" data-aliases="TAM|Temporal Associative Memories|limit cycle|outstar avalanche|时序联想记忆">Temporal associative memory（把配对连成可正放和倒放的序列）</h3>
+<div class="importance"><span class="rating">★★★☆☆ · 3/5 理解支撑</span><span>相邻时刻也能组成一对，但检索成功的标志变为按正确次序重复一段序列。</span></div>
+<p>听到旋律中间一个和弦，怎样接着往下哼？把三个依次出现的片段各写成同长度的双极列向量 <i>x</i><sub>1</sub>、<i>x</i><sub>2</sub>、<i>x</i><sub>3</sub>。若希望循环播放，就用“当前片段 → 下一片段”写入三对，包括从结尾回到开头的那一对。在本章的列向量、正向矩阵在左的约定下，写成</p>
+<div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>F</mi><mo>=</mo><msub><mi>x</mi><mn>2</mn></msub><msubsup><mi>x</mi><mn>1</mn><mi>T</mi></msubsup><mo>+</mo><msub><mi>x</mi><mn>3</mn></msub><msubsup><mi>x</mi><mn>2</mn><mi>T</mi></msubsup><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub><msubsup><mi>x</mi><mn>3</mn><mi>T</mi></msubsup></mrow></math></div>
+<p>从 <i>x</i><sub>1</sub> 出发，首项产生“自身内积 × 下一片段”，其余两项是串扰。正放要逐段检验：用 <i>F</i> 更新当前片段，阈值化后应得到下一片段。倒放另有一个检验：把下一片段输入 <i>F</i><sup>T</sup>，其逐位符号应恢复前一片段。正反向的串扰可能不同。下面的正交示例同时满足两个方向的条件。若做成控制播放的系统，还须另行表示节拍、停顿或结束。论文图 3 把依次触发的一组输出连接画成串列；前一个单元触发后一个，提供了读图时追踪顺序的方法。</p>
+<div class="worked-example"><p class="callout-title">教学示例 · 三个四位片段</p><p>取 <i>x</i><sub>1</sub> = (1, 1, 1, 1)<sup>T</sup>、<i>x</i><sub>2</sub> = (1, 1, −1, −1)<sup>T</sup>、<i>x</i><sub>3</sub> = (1, −1, 1, −1)<sup>T</sup>。任意两者内积为零，每个与自身的内积为 4，所以从第二段出发，<i>F</i><i>x</i><sub>2</sub> = 4<i>x</i><sub>3</sub>，而 <i>F</i><sup>T</sup><i>x</i><sub>2</sub> = 4<i>x</i><sub>1</sub>。正向连续三次会走出 2 → 3 → 1 → 2。若每一拍都交换方向，就只会在两个相邻片段间来回。</p></div>
+<p><strong>怎样读循环的能量。</strong> 论文给整圈打分，把每一段“当前 → 下一段”的能量相加。反放须同时调换相邻段次序并改用转置，标量分数才一致。沿环一次步进的能量可以上升。取论文第 56 刊页的三个十位模式，按式 (26) 重建权重并用原例的 0/1 状态计分，三个相邻段分数是 −24、−28、−24，总和 −76。第 58 刊页所印矩阵有一处可直接核对：按原文行向量约定，第 1 行第 7 列应该是 −1 + 1 + 1 = +1，该表印为 −1；按印表会得到另一组分数。两种计算的三段阈值结果一致。</p>
+<div class="checkpoint"><p><strong>理解检查</strong>　如何区分“训练的三拍循环被找回”和“网络终于进入循环”？</p><details><summary>查看解析</summary><p>对固定权重、确定的同步规则，一个 <i>n</i> 位状态的网络只有 2<sup>n</sup> 种状态，一旦重访就会重复以后的轨迹。因此要记录从首次重复处起的各段，并核对内容、顺序和周期长度；仅观察到重复也可能是别的循环或单个固定点。</p></details></div>
+<p class="source"><a href="../../materials/papers/Bidirectional_associative_memories.pdf#page=8" data-locator="PDF 第 8–10 页" data-section="kosko-temporal-memory">Bidirectional_associative_memories.pdf，PDF 第 8–10 页</a>。来源：Bidirectional_associative_memories.pdf，PDF 第 8–10 页（刊页 56–58），图 3、式 (26)–(30)。四位正交示例为教学补充，十位序列分数按原始模式重算。</p>
 </section>
 <section>
 <h2 id="practice">Practice（综合练习） · 9</h2>

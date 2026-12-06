@@ -1,12 +1,12 @@
 import { all, attr, hasClass, set, text, norm, esc, parse, sourceReferenceId, path } from './lib.mjs';
 
-export const isPDF = value => /\.pdf(?:#|$)/i.test(value) && !/^https?:/i.test(value);
+const isCourseFile = value => /\.(pdf|pptx)(?:#|$)/i.test(value) && !/^https?:/i.test(value);
 const anchorNodes = (node) => all(node, n => n.tagName === 'a' && attr(n, 'href'));
 const protectedTags = new Set(['math', 'svg', 'img', 'pre', 'code']);
 export function pathForReference(catalog, file) {
   const matches = catalog.files.filter(item =>
     path.posix.basename(item.path) === file || path.posix.basename(item.source_relative_path || '') === file);
-  return matches.find(item => item.path.startsWith('materials/') && item.path.endsWith('.pdf'))?.path;
+  return matches.find(item => item.path.startsWith('materials/') && /\.(pdf|pptx)$/i.test(item.path))?.path;
 }
 export const encodePath = p => p.split('/').map(encodeURIComponent).join('/');
 export function collectReferences(body, week, refs, external) {
@@ -19,14 +19,18 @@ export function collectReferences(body, week, refs, external) {
     }
     if (node.tagName !== 'a') continue;
     const href = attr(node, 'href') || '';
-    const definitions = isPDF(href)
+    const definitions = isCourseFile(href)
       ? [refs, sourceReferenceId(href), () => ({ id:sourceReferenceId(href), file:decodeURIComponent(href.split('#')[0]).split('/').pop(), page:/#page=(\d+)/.exec(href)?.[1] || null })]
       : /^https?:\/\//i.test(href) ? [external, href, () => ({ href, labels: [] })] : null;
     if (!definitions) continue;
     const [map,key,create] = definitions;
     if (!map.has(key)) map.set(key,{ ...create(), occurrences: [] });
     const ref = map.get(key);
-    if (!ref.occurrences.some(o => o.week === week && o.anchor === heading)) ref.occurrences.push({ week, anchor:heading });
+    const locator = attr(node, 'data-locator');
+    const anchor = attr(node, 'data-section') || heading;
+    if (!ref.occurrences.some(o => o.week === week && o.anchor === anchor && o.locator === locator)) {
+      ref.occurrences.push(locator ? { week, anchor, locator } : { week, anchor });
+    }
     const label=norm(text(node));
     if (ref.labels && label.length >= 4 && !ref.labels.includes(label)) ref.labels.push(label);
   }
@@ -82,7 +86,7 @@ export function cleanReferences(body, refHref, {midterm=false}={}) {
   // File/page labels, unlike meaningful prose, belong only in References.
   for (const a of anchorNodes(body)) {
     const href=attr(a,'href');
-    if (isPDF(href)) {
+    if (isCourseFile(href)) {
       const parent = a.parentNode;
       if (parent.tagName === 'li' && parent.childNodes.every(n=>n===a || n.nodeName==='#text' && !norm(n.value))) {
         replace(parent); continue;
@@ -199,6 +203,19 @@ function polishReaderProse(body) {
     else visit(n);
   }
 }
+function exportArchive(catalog, linkFor) {
+  const groups = [['lectures', '课程说明与课件'], ['tutorials', '教程'], ['papers', '论文与补充阅读']];
+  const sections = groups.map(([directory, title]) => {
+    const records = catalog.files.filter(item => item.export_relative_path && item.path.startsWith('materials/' + directory + '/'));
+    const links = records.map(item => {
+      const name = path.posix.basename(item.path);
+      return `<li><a href="${esc(linkFor(item.path))}">${esc(name)}</a></li>`;
+    }).join('');
+    return `<h3>${title}</h3><ul>${links}</ul>`;
+  });
+  return `<section id="course-archive"><h2>课程材料归档</h2><p>2026 年 12 月 6 日导出的课件、教程与补充阅读。PDF 可按页查阅，PowerPoint 保留原始幻灯片。</p>${sections.join('')}</section>`;
+}
+
 export function referenceBody({refs, external, catalog, linkFor, contextFor, back}) {
   const grouped = new Map();
   for (const ref of refs.values()) {
@@ -208,12 +225,12 @@ export function referenceBody({refs, external, catalog, linkFor, contextFor, bac
   const groups=[...grouped].map(([file, matches])=> {
     const entry = pathForReference(catalog,file);
     const link = linkFor(entry);
-    return `<section class="site-reference-group"><h2>${esc(file)}</h2><p><a href="${esc(link)}">${entry?'打开原文件':'打开课程资料目录'}</a></p><ul>${matches.sort((a,b)=>Number(a.page||0)-Number(b.page||0)).map(r=>`<li id="${r.id}"><strong>${entry && r.page && !/^https:\/\/github\.com\//.test(link) ? `<a href="${esc(link)}#page=${r.page}">PDF 第 ${r.page} 页</a>` : r.page ? `PDF 第 ${r.page} 页` : '全文'}</strong><span class="site-reference-context">对应章节：${r.occurrences.map(o=>contextFor(o)).join('、')}</span></li>`).join('')}</ul></section>`;
+    return `<section class="site-reference-group"><h2>${esc(file)}</h2><p><a href="${esc(link)}">${entry?'打开原文件':'打开课程资料目录'}</a></p><ul>${matches.sort((a,b)=>Number(a.page||0)-Number(b.page||0)).map(r=>`<li id="${r.id}"><strong>${entry && r.page && !/^https:\/\/github\.com\//.test(link) ? `<a href="${esc(link)}#page=${r.page}">PDF 第 ${r.page} 页</a>` : r.page ? `PDF 第 ${r.page} 页` : '全文'}</strong><span class="site-reference-context">对应章节：${r.occurrences.map(o=>contextFor(o) + (o.locator ? '（' + esc(o.locator) + '）' : '')).join('、')}</span></li>`).join('')}</ul></section>`;
   }).join('');
   const others=[...external.values()].map(r=>{
     const title=r.labels.find(l=>!/^\s*(?:原文|链接|论文|官方文档|网页|来源)\s*$/.test(l))||new URL(r.href).hostname;
     return `<li><a href="${esc(r.href)}">${esc(title)}</a></li>`;
   }).join('');
   const credits = (refs.captionCredits || []).map(c=>`<li>${contextFor(c)}：${esc(c.credit)}</li>`).join('');
-  return `<div class="site-document"><p class="site-eyebrow">CS5486 · INTELLIGENT SYSTEMS</p><h1>References（参考资料）</h1><p class="site-lead">课件、教程和论文集中收录在这里。页码从 PDF 的第一页起算。</p><p><a href="${esc(back)}">返回教材目录</a></p>${groups}<section id="notes"><h2>原资料中的三处限制</h2><ul><li>模糊控制算例没有给全输出隶属函数，不能只凭图验证课件中的质心值 70。</li><li>遗传算法中的 Inversion 通常指把一段编码倒序。原图没有清楚标出具体操作。</li><li>粒子群实验的 500 与 5000 次迭代记载不一致；教材中的算例不依赖这个次数。</li></ul></section>${others?`<section><h2>论文与在线文档</h2><ul>${others}</ul></section>`:''}${credits?`<section><h2>图表出处</h2><ul>${credits}</ul></section>`:''}</div>`;
+  return `<div class="site-document"><p class="site-eyebrow">CS5486 · INTELLIGENT SYSTEMS</p><h1>References（参考资料）</h1><p class="site-lead">课件、教程和论文集中收录在这里。页码从 PDF 的第一页起算。</p><p><a href="${esc(back)}">返回教材目录</a> · <a href="#course-archive">本次导出的全部原件</a></p>${exportArchive(catalog, linkFor)}${groups}<section id="notes"><h2>课件与论文的勘误及限制</h2><ul><li>新版课件第 305 页的一条说明把 Mamdani 的模糊集后件写到了 T–S 名下。按第 306–307 页的公式，T–S 的每条规则先产生数值后件，再按激活度加权平均。</li><li>Kosko 论文刊页 54 的权重表有两项与原模式的外积和不符。刊页 58 的时序矩阵也有一项符号差异。第 7 周列出了重算的权重、能量和两个方向的回忆结果。</li><li>模糊控制算例没有给全输出隶属函数，不能只凭图验证课件中的质心值 70。</li><li>遗传算法中的 Inversion 通常指把一段编码倒序。原图没有清楚标出具体操作。</li><li>粒子群实验的 500 与 5000 次迭代记载不一致；教材中的算例不依赖这个次数。</li></ul></section>${others?`<section><h2>论文与在线文档</h2><ul>${others}</ul></section>`:''}${credits?`<section><h2>图表出处</h2><ul>${credits}</ul></section>`:''}</div>`;
 }

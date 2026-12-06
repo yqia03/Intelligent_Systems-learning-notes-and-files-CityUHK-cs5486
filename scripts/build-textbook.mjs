@@ -16,7 +16,7 @@ export async function buildTextbook() {
     await copy(relative);
   }
   for (const source of index.sources) {
-    if (!source.path.startsWith('materials/') || !source.path.endsWith('.pdf')) throw new Error('Unexpected textbook evidence path');
+    if (!source.path.startsWith('materials/') || !/\.(pdf|pptx)$/i.test(source.path)) throw new Error('Unexpected textbook evidence path');
     if (sha(await fs.readFile(path.join(root, source.path))) !== source.sha256) throw new Error(`Textbook evidence changed: ${source.path}`);
     await copy(source.path);
   }

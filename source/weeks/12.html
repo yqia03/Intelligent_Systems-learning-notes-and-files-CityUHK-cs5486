@@ -208,11 +208,21 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="swarm">Swarm intelligence（群体智能）</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=334" data-section="swarm" data-locator="PDF 第 334–335 页">CS5486.pdf，PDF 第 334–335 页</a></p>
 <h3 id="swarm-idea">Swarm Intelligence（群体智能）：简单个体如何共享线索</h3>
 <div class="importance"><span class="rating">重要性：★★★☆☆ · 3/5 理解支撑</span><span>理由：社会信息的作用是理解 PSO 的入口，但自然界类比本身不是算法正确性的证明。</span></div>
 <p>群体智能来自简单个体之间反复交流和行动。粒子不必知道整张地图：它只记住自己去过的好位置，也接收同伴找到的好位置，再用两者决定下一步。</p>
-<p>这里的“智能”来自反复评价、记忆和传播信息的组合。粒子并不懂物理意义，也不会凭直觉知道目标曲面；它只能在到达的位置获取评分。课件还将 <strong>Ant Colony Optimization（蚁群优化，ACO）</strong>列作群体智能的另一个代表。本周仅认识这个例子，不展开其独立算法。</p>
+<p>这里的“智能”来自反复评价、记忆和传播信息的组合。粒子并不懂物理意义，也不会凭直觉知道目标曲面；它只能在到达的位置获取评分。课件还将 <strong>Ant Colony Optimization（蚁群优化，ACO）</strong>列作群体智能的另一个代表。下一节的巡回路线示例解释蚁群怎样借助共享痕迹选路。</p>
 <p class="source">来源：Lecture_slides_full semester.pdf，PDF 实际第 299–301 页。</p>
+<h3 id="ant-colony-tsp" data-aliases="ACO|Ant Colony Optimization|pheromone|蚁群优化|信息素|旅行商问题">Ant Colony Optimization for TSP（用蚁群优化构造巡回路线）</h3>
+<div class="importance"><span class="rating">重要性：★★★★☆ · 4/5 重要方法</span><span>路线要一段一段地选。看懂多只蚂蚁如何共享“哪条边值得再试”的经验，才能把群体搜索用于离散问题。</span></div>
+<p>送货车从仓库出发，必须经过每个城市一次，最后回到仓库。把城市画成点，把两城之间可走的道路画成边，每条边的长度就是走这段路的成本。第 8 周用 Hopfield 网络把约束写进能量。这里换一种构造解的办法：每只人工蚂蚁带着一张已访问城市清单，只从尚未访问的城市里选下一站，走完后加上回程的距离。</p>
+<p>两条路都通往食物时，走短路的蚂蚁能更快往返，短路就有更多机会留下痕迹。算法把这条线索存成每条边上的一个数，叫作 Pheromone（信息素）。许多蚂蚁各自走完一圈后，较好的巡回可以给所经过的边增加较多痕迹。下一轮再按边上的线索随机选择。一次完整巡回的质量影响后来蚂蚁的一步选择，这就是个体之间共享经验的途径。</p>
+<figure><div class="figure-scroll" tabindex="0" aria-label="旅行商问题的四幅路线图，窄屏可横向查看" style="--figure-min-width:650px"><img src="../assets/c782440f58b02107aa610836bfecabe12ee5163a6b1ef050d037a91aa70589d3.png" width="1241" height="405" style="width:100%;height:auto" loading="lazy" decoding="async" alt="同一组城市的四幅图，依次显示一条巡回、许多候选边、深浅不同的边痕迹和一条闭合巡回。"></div><figcaption>课件原图节选，窄屏可在图内横向查看。先沿第 1 幅细线走一圈，再看第 2、3 幅哪些边反复出现。第 4 幅把一条完整巡回单独标出。要比较两条巡回，还须把各自沿途所有边及回程的长度相加。</figcaption></figure>
+<div class="worked-example"><strong>教学示例 · 两条去路怎样分到不同的选择概率？</strong><p>设 A 到 B 的距离是 2，A 到 C 的距离是 4，二者都没访问过。为演示抽样，我们约定每条候选边的分数等于“痕迹量 ÷ 距离”，再将分数除以候选分数之和。起初两边各有 1 单位痕迹，于是 B 得 1/2，C 得 1/4。总分是 3/4，下一步选 B 的概率为 <math display="inline"><mfrac><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow><mrow><mn>3</mn><mo>/</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>，C 分到余下的 1/3。</p><p>假设走完整圈并更新后，A–C 的痕迹升到 3，A–B 的痕迹仍为 1。此时 B 得 1/2，C 得 3/4。总分变成 5/4，选 C 的概率升到 3/5。一条稍长的边若经常属于总长度较短的巡回，也能成为更常见的选择。这里的距离、痕迹量和打分规则都是为手算设定的。</p></div>
+<p><strong>记忆线索：</strong>蚂蚁走完一圈才知道整条路线有多好。经验留在边上，下次在还可走的边之间分配概率。</p>
+<div class="checkpoint"><p><strong>理解检查：</strong>如果这只蚂蚁本轮已经去过 C，A–C 再多的痕迹会怎样影响它从 A 出发的下一步？最终突出显示的一圈能证明全局最短吗？</p><details><summary>查看解析</summary><p>构造巡回时先排除已访问的城市，C 已经不在下一步的候选集合内。只有最后回到起点是例外。突出显示的一圈给出一个可行解及其长度，要证明全局最短，还需要排除所有更短的可行巡回。</p></details></div>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=336" data-locator="PDF 第 336–340 页">Ant Colony Optimization、ACO Motivation、ACO Process、ACO for TSP</a></p>
 <h3 id="history">Historical context（历史背景）：两个时间点</h3>
 <div class="importance"><span class="rating">重要性：★☆☆☆☆ · 1/5 背景补充</span><span>理由：帮助识别课件人物与术语来源，不影响后续手算与算法应用。</span></div>
 <p>第 299 页将群体智能术语关联到 Gerardo Beni 与 Jing Wang 在 1989 年的 cellular robotic systems（细胞机器人系统）研究语境。第 301–302 页介绍 James Kennedy 与 Russell Eberhart 于 1995 年提出 PSO，并展示两位研究者。社会行为是启发来源，实际算法仍要由精确的状态与更新规则定义。</p>
@@ -238,6 +248,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="update" data-aliases="PSO|Particle swarm optimization|粒子群优化">PSO update（粒子群更新）</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=341" data-section="update" data-locator="PDF 第 341–349 页">CS5486.pdf，PDF 第 341–349 页</a></p>
 <h3 id="equations">Velocity / Position update（速度／位置更新）：三项共同决定下一步</h3><p>向量按固定顺序记录多个参数；向量加减逐坐标进行。</p><details class="prerequisite"><summary>基础补充：Vector（向量）</summary><p>例如 (2,3)−(1,1)=(1,2)。两向量每个位置必须代表相同的参数，才能逐项相减。</p></details>
 <div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：这是本周核心计算规则；例题、示意图和实验现象都依赖它。</span></div>
 <p>每轮先计算每个粒子各坐标的新速度，再用新速度移动位置：</p>
@@ -386,6 +397,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </section>
 <section>
 <h2 id="schwefel">Schwefel’s function（Schwefel 函数）示例</h2>
+<p class="source"><a href="../../materials/lectures/CS5486.pdf#page=354" data-section="schwefel" data-locator="PDF 第 354–365 页">CS5486.pdf，PDF 第 354–365 页</a></p>
 <h3 id="schwefel-function">Schwefel’s function（Schwefel 函数）：先固定这一页的定义</h3>
 <div class="importance"><span class="rating">重要性：★★★★☆ · 4/5 重要方法</span><span>理由：同名基准常有符号与常数变体；准确读定义才能判断坐标、最优值和结果。</span></div>
 <p>下面是用于数值试验的 Schwefel 函数：</p>
@@ -542,7 +554,7 @@ p > math[display="inline"], li > math[display="inline"] { display:inline-block; 
 </tbody></table></div>
 <p class="source">“主题核查”表示提取文件并检查其内容与结构来判断相关性，不等于全文教学采纳。工作提取文本、页面渲染、计算核验与本教材自身均属派生产物，不增加独立证据。</p>
 <div class="table-wrap"><table><caption>主资料覆盖索引：文件均为 Lecture_slides_full semester.pdf，页码均为 PDF 实际页序</caption><thead><tr><th>页序</th><th>可靠内容与去向</th></tr></thead><tbody>
-<tr><td><a href="../../Lecture_slides_full%20semester.pdf#page=299">299–302</a></td><td><a href="#swarm">第 3 章</a>：群体智能、PSO 问题背景、粒子与社会经验、历史。ACO 仅作代表举例。</td></tr>
+<tr><td><a href="../../Lecture_slides_full%20semester.pdf#page=299">299–302</a></td><td><a href="#swarm">第 3 章</a>：群体智能、PSO 问题背景、粒子与社会经验、历史。蚁群巡回另见新版课件。</td></tr>
 <tr><td><a href="../../Lecture_slides_full%20semester.pdf#page=303">303–305</a></td><td><a href="#best-states">状态</a>、<a href="#update">更新与随机采样</a>、<a href="#worked">手算</a>：图、公式、循环层次均核查；记号统一，算法补充明确标识。</td></tr>
 <tr><td><a href="../../Lecture_slides_full%20semester.pdf#page=306">306–313</a></td><td><a href="#search-story">第 6 章</a>：作为一组连续过程讲解，不拆成八个重复知识点，不赋予全局成功保证。</td></tr>
 <tr><td><a href="../../Lecture_slides_full%20semester.pdf#page=314">314</a></td><td><a href="#schwefel-function">Schwefel 定义</a>：公式、搜索域、曲面、最小坐标与值，核对符号并代入复算。</td></tr>
