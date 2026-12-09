@@ -3,6 +3,36 @@
   "description": "Categorized original course materials. Original PDF and PowerPoint bytes are preserved. Publication copies may have portable links or privacy-clean paths; source_sha256 identifies the original input bytes.",
   "files": [
     {
+      "path": "materials/final/CS5486_Final_Integrated_Cheatsheet_A4.pdf",
+      "source_relative_path": "CS5486_Final_Integrated_Cheatsheet_A4.pdf",
+      "bytes": 357073,
+      "sha256": "c55ecaa4edb0f47302bdaaccb237c49442904532c55318a7d359cf32d4c9f5f1",
+      "source_sha256": "c55ecaa4edb0f47302bdaaccb237c49442904532c55318a7d359cf32d4c9f5f1",
+      "sanitized": false,
+      "modified": false,
+      "purpose": "Final integrated cheatsheet (A4 PDF)"
+    },
+    {
+      "path": "materials/final/CS5486_Final_Three_Model_Groups_Cheatsheet_A4.pdf",
+      "source_relative_path": "CS5486_Final_Three_Model_Groups_Cheatsheet_A4.pdf",
+      "bytes": 153707,
+      "sha256": "cc5eb13c611e3bf0bb44d83788639089936796ae3c59e6b3852d89518f41217a",
+      "source_sha256": "cc5eb13c611e3bf0bb44d83788639089936796ae3c59e6b3852d89518f41217a",
+      "sanitized": false,
+      "modified": false,
+      "purpose": "Final cheatsheet covering three model groups (A4 PDF)"
+    },
+    {
+      "path": "materials/final/CS5486_Cheatsheet_Color_Minimal_Margins_LaTeX.zip",
+      "source_relative_path": "CS5486_Cheatsheet_Color_Minimal_Margins_LaTeX.zip",
+      "bytes": 26380,
+      "sha256": "452bbbc1cf9886122adb6dbda4d02542569cda0b7f3ccc66b41c25de7ee5ea32",
+      "source_sha256": "452bbbc1cf9886122adb6dbda4d02542569cda0b7f3ccc66b41c25de7ee5ea32",
+      "sanitized": false,
+      "modified": false,
+      "purpose": "Final cheatsheet LaTeX source package"
+    },
+    {
       "path": "materials/lectures/CS5486-2026.pdf",
       "source_relative_path": "course_files_export/CS5486-2026.pdf",
       "bytes": 154006,

@@ -4,6 +4,13 @@
 
 - 在线浏览网站：<https://yqia03.github.io/Intelligent_Systems-learning-notes-and-files-CityUHK-cs5486/>
 
+## 期末速查表（Final Cheatsheet）
+
+- [综合版（A4 PDF）](materials/final/CS5486_Final_Integrated_Cheatsheet_A4.pdf)
+- [三类模型专题版（A4 PDF）](materials/final/CS5486_Final_Three_Model_Groups_Cheatsheet_A4.pdf)
+- [LaTeX 源码包（ZIP）](materials/final/CS5486_Cheatsheet_Color_Minimal_Margins_LaTeX.zip)
+- [课程网站下载入口](https://yqia03.github.io/Intelligent_Systems-learning-notes-and-files-CityUHK-cs5486/#final-cheatsheet)
+
 ## 课程材料与教材
 
 2026 年 12 月 6 日的完整导出共 20 份原件。365 页全学期课件、BAM 论文与 Tutorial 8–11 已归档。第 6–12 周补充了随课推导和可复算示例。在线版与便携版均可按周次、中文关键词或英文术语搜索。[在线材料归档](https://yqia03.github.io/Intelligent_Systems-learning-notes-and-files-CityUHK-cs5486/sources/#course-archive) · [便携教材](textbook/index.html) · [本次更新对照](docs/NEW_MATERIALS.md)
